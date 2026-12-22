@@ -34,24 +34,24 @@ char echo_off_str [] = { IAC, WILL, TELOPT_ECHO, MED_NULL };
 char echo_on_str  [] = { IAC, WONT, TELOPT_ECHO, MED_NULL };
 extern int port;
 extern char *god_list[];
-char menu[] = "\n\r
-\r     /~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~/~~`
-\r    |                                                                 |    |
-\r    |                  Welcome to MEDIEVIA Cyberspace                 |___/
-\r    |                                                                 |
-\r    |   0) Exit from Medievia Cyberspace      5) Bulletin Board       |
-\r    |   1) Enter Medievia (play)              6) Mudslinger(tm)<menu> |
-\r    |   2) Edit your description              7) Help system<menu>    |
-\r    |   3) Mud info (mudi command)            8) Info on mud<menu>    |
-\r    |                                                                 |
-\r    |         Make your selection, type in a number 0 to 8            |
-\r    |                                                                 |
-\r  '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~/  |
-\r |                            medievia.com 4000                   |   |
-\r  \\_______________________________________________________________\\__/
+char menu[] = "\n\r\n\
+\r     /~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~/~~`\n\
+\r    |                                                                 |    |\n\
+\r    |                  Welcome to MEDIEVIA Cyberspace                 |___/\n\
+\r    |                                                                 |\n\
+\r    |   0) Exit from Medievia Cyberspace      5) Bulletin Board       |\n\
+\r    |   1) Enter Medievia (play)              6) Mudslinger(tm)<menu> |\n\
+\r    |   2) Edit your description              7) Help system<menu>    |\n\
+\r    |   3) Mud info (mudi command)            8) Info on mud<menu>    |\n\
+\r    |                                                                 |\n\
+\r    |         Make your selection, type in a number 0 to 8            |\n\
+\r    |                                                                 |\n\
+\r  '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~/  |\n\
+\r |                            medievia.com 4000                   |   |\n\
+\r  \\_______________________________________________________________\\__/\n\
 \r";
 
-char wizlock = 2;
+char wizlock = 0;
 extern char free_error[100];
 extern struct char_data *get_char(char *name);
 extern char daytimedown;
@@ -72,7 +72,7 @@ extern char greetings_ansi5[MAX_STRING_LENGTH];
 extern char mods[MAX_STRING_LENGTH];
 extern char motd[MAX_STRING_LENGTH];
 extern char story[MAX_STRING_LENGTH];
-extern char downtxt[1000];
+extern char downtxt[2048];
 extern struct room_data *world[MAX_ROOM];
 extern struct char_data *character_list;
 extern struct descriptor_data *descriptor_list;

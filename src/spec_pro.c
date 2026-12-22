@@ -116,8 +116,8 @@ int new_class, iWear;
 	    return;
         }
 	if(ch->specials.eggs<1000){	
-	    send_to_char("
-You must help fight the WAR!  Vryce will make you reborn into a new 
+	    send_to_char("\n\
+You must help fight the WAR!  Vryce will make you reborn into a new \n\
 player only if you have collected 1000 eggs from the catacombs.\n\r",ch);
 	    ch->p->querycommand=0;
 	    return;
@@ -195,10 +195,10 @@ player only if you have collected 1000 eggs from the catacombs.\n\r",ch);
         GET_MANA(ch)=150;
 	GET_MOVE(ch)=150;
 	ch->specials.practices+=25;
-send_to_room("
-The room is filled with a blinding light for 3 full breaths...you feel 
-yourself flung as if in a hurricane...your sense of balance fails you..
-you're falling...THWOOP!  You blink to clear your eyes.
+send_to_room("\n\
+The room is filled with a blinding light for 3 full breaths...you feel \n\
+yourself flung as if in a hurricane...your sense of balance fails you..\n\
+you're falling...THWOOP!  You blink to clear your eyes.\n\
 ",ch->in_room);
 	if(GET_CLASS(ch)==CLASS_THIEF){
             ch->skills[ SKILL_SNEAK     ].learned = 10;
@@ -219,14 +219,14 @@ you're falling...THWOOP!  You blink to clear your eyes.
 	return;
     }
     if(get_total_level(ch)>=124)return;
-    send_to_room("A powerful voice roars across the mountain...
-You ... are ... *NOT* ... <Ready> ... for godhood!  You are not wise enough,
-not OLD enough!  Not complete!  Go back.. Go back...... Go back as a newborn!
-Learn what there is to be learned from the mortal realm...learn all things
-great and small...learn all skills..learn all classes..be everything..
-Come back to me, Mortal when you are Ready!
+    send_to_room("A powerful voice roars across the mountain...\n\
+You ... are ... *NOT* ... <Ready> ... for godhood!  You are not wise enough,\n\
+not OLD enough!  Not complete!  Go back.. Go back...... Go back as a newborn!\n\
+Learn what there is to be learned from the mortal realm...learn all things\n\
+great and small...learn all skills..learn all classes..be everything..\n\
+Come back to me, Mortal when you are Ready!\n\
 ",6151);
-    strcpy(ch->p->queryprompt,"Pick a class you have not mastered yet.
+    strcpy(ch->p->queryprompt,"Pick a class you have not mastered yet.\n\
 ([M]age [C]leric [W]arrior [T]hief) or ENTER to abort> ");
     ch->p->querycommand=1000;
     ch->p->queryfunc=do_push;
@@ -1874,10 +1874,10 @@ int magic_cloud(struct char_data *ch, int cmd, char *arg)
 
     switch(cmd){
 	case 1:
-	    send_to_char("The section of the cloud you are standing on seperates
-\rfrom the cloud body. You find yourself being whisked away at high velocity!
-\rYou watch the land of Medievia scroll underneath you as you head towards the
-\rLabrynth. The clouds slows down and places you gently down on your feet.
+	    send_to_char("The section of the cloud you are standing on seperates\n\
+\rfrom the cloud body. You find yourself being whisked away at high velocity!\n\
+\rYou watch the land of Medievia scroll underneath you as you head towards the\n\
+\rLabrynth. The clouds slows down and places you gently down on your feet.\n\
 \r", ch);	
 	    act("$n steps on a section of the cloud and is whisked away!",
 			TRUE,ch,0,0,TO_ROOM);
@@ -1887,10 +1887,10 @@ int magic_cloud(struct char_data *ch, int cmd, char *arg)
 	    return(TRUE);
 	    break;
 	case 2:
-	    send_to_char("The section of the cloud you are standing on seperates
-\rfrom the cloud body. You find yourself being whisked away at high velocity!
-\rYou watch the land of Medievia scroll underneath you as you head towards the
-\rCrossroads. The clouds slows down and places you gently down on your feet.
+	    send_to_char("The section of the cloud you are standing on seperates\n\
+\rfrom the cloud body. You find yourself being whisked away at high velocity!\n\
+\rYou watch the land of Medievia scroll underneath you as you head towards the\n\
+\rCrossroads. The clouds slows down and places you gently down on your feet.\n\
 \r", ch);	
 	    act("$n steps on a section of the cloud and is whisked away!",
 			TRUE,ch,0,0,TO_ROOM);
@@ -1901,10 +1901,10 @@ int magic_cloud(struct char_data *ch, int cmd, char *arg)
 	    return(TRUE);
 	    break;
 	case 3:
-	    send_to_char("The section of the cloud you are standing on seperates
-\rfrom the cloud body. You find yourself being whisked away at high velocity!
-\rYou watch the land of Medievia scroll underneath you as you head towards the
-\rGraveyard. The clouds slows down and places you gently down on your feet.
+	    send_to_char("The section of the cloud you are standing on seperates\n\
+\rfrom the cloud body. You find yourself being whisked away at high velocity!\n\
+\rYou watch the land of Medievia scroll underneath you as you head towards the\n\
+\rGraveyard. The clouds slows down and places you gently down on your feet.\n\
 \r", ch);	
 	    act("$n steps on a section of the cloud and is whisked away!",
 			TRUE,ch,0,0,TO_ROOM);
@@ -1915,10 +1915,10 @@ int magic_cloud(struct char_data *ch, int cmd, char *arg)
 	    return(TRUE);
 	    break;
 	case 4:
-	    send_to_char("The section of the cloud you are standing on seperates
-\rfrom the cloud body. You find yourself being whisked away at high velocity!
-\rYou watch the land of Medievia scroll underneath you as you head towards
-\rCastle Square. The clouds slows down and places you gently down on your feet.
+	    send_to_char("The section of the cloud you are standing on seperates\n\
+\rfrom the cloud body. You find yourself being whisked away at high velocity!\n\
+\rYou watch the land of Medievia scroll underneath you as you head towards\n\
+\rCastle Square. The clouds slows down and places you gently down on your feet.\n\
 \r", ch);	
 	    act("$n steps on a section of the cloud and is whisked away!",
 			TRUE,ch,0,0,TO_ROOM);
@@ -1929,10 +1929,10 @@ int magic_cloud(struct char_data *ch, int cmd, char *arg)
 	    return(TRUE);
 	    break;
 	case 5:
-	    send_to_char("The section of the cloud you are standing on seperates
-\rfrom the cloud body. You find yourself being whisked away at high velocity!
-\rYou watch the land of Medievia scroll underneath you as you head towards the
-\rTemple. The clouds slows down and places you gently down on your feet.
+	    send_to_char("The section of the cloud you are standing on seperates\n\
+\rfrom the cloud body. You find yourself being whisked away at high velocity!\n\
+\rYou watch the land of Medievia scroll underneath you as you head towards the\n\
+\rTemple. The clouds slows down and places you gently down on your feet.\n\
 \r",
 ch);	
 	    act("$n steps on a section of the cloud and is whisked away!",
@@ -1944,10 +1944,10 @@ ch);
 	    return(TRUE);
 	    break;
 	case 6:
-	    send_to_char("The section of the cloud you are standing on seperates
-\rfrom the cloud body. You find yourself being whisked away at high velocity!
-\rYou watch the land of Medievia scroll underneath you as you head towards 
-\rTear! The clouds slows down and places you gently down on your feet.
+	    send_to_char("The section of the cloud you are standing on seperates\n\
+\rfrom the cloud body. You find yourself being whisked away at high velocity!\n\
+\rYou watch the land of Medievia scroll underneath you as you head towards \n\
+\rTear! The clouds slows down and places you gently down on your feet.\n\
 \r",
 ch);	
 	    act("$n steps on a section of the cloud and is whisked away!",

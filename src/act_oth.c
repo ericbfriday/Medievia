@@ -309,26 +309,26 @@ struct char_data *stpMount=NULL;
     do_wiz(ch,log_buf,5);
 
 global_color=34;
-send_to_char("
-\r                *_   _   _   _   _   _   _   _   _   _  *
-\r        ^       | `_' `-' `_' `-' `_' `-' `_' `-' `_' `-|       ^
+send_to_char("\n\
+\r                *_   _   _   _   _   _   _   _   _   _  *\n\
+\r        ^       | `_' `-' `_' `-' `_' `-' `_' `-' `_' `-|       ^\n\
 \r        |       |   ",ch);
 global_color=32;
 send_to_char("Farewell Friend!  Come back soon!",ch);
 global_color=34;
-send_to_char("   |       |
-\r        |  (*)  |_   _   _   _   _   _   _   _   _   _  |  \\^/  |
-\r        | _<%>_ | `_' `-' `_' `-' `_' `-' `_' `-' `_' `-| _(#)_ |
-\r       o+o \\ / \\0                                       0/ \\ / (=)
+send_to_char("   |       |\n\
+\r        |  (*)  |_   _   _   _   _   _   _   _   _   _  |  \\^/  |\n\
+\r        | _<%>_ | `_' `-' `_' `-' `_' `-' `_' `-' `_' `-| _(#)_ |\n\
+\r       o+o \\ / \\0                                       0/ \\ / (=)\n\
 \r        0'\\ ^ /\\/            ",ch);
 global_color=31;
 send_to_char("MEDIEVIA IV",ch);
 global_color=34;
-send_to_char("                \\/\\ ^ /`0
+send_to_char("                \\/\\ ^ /`0\n\
 \r          /_^_\\ |          medievia.com 4000            | /_^_\\ 
-\r          || || |                                       | || ||
-\r__________d|_|b_T_______________________________________T_d|_|b__________
-
+\r          || || |                                       | || ||\n\
+\r__________d|_|b_T_______________________________________T_d|_|b__________\n\
+\n\
 ",ch);
 global_color=0;
     act( "$n has left the game.", TRUE, ch, 0, 0, TO_ROOM );
@@ -875,9 +875,9 @@ void do_compact(struct char_data *ch, char *argument, int cmd)
 
 void do_group(struct char_data *ch, char *argument, int cmd)
 {
-    send_to_char("         Medievia uses Formations, type help formations
-         ----------------------------------------------
-Formations are everything groups are on other muds, but with the added
+    send_to_char("         Medievia uses Formations, type help formations\n\
+         ----------------------------------------------\n\
+Formations are everything groups are on other muds, but with the added\n\
 fun of formations. (follow, formation, freport, reform, unform, fsay, ftell, ;)\n\r",ch);
 
 }

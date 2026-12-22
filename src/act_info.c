@@ -1703,9 +1703,9 @@ void do_who(struct char_data *ch, char *argument, int cmd)
     ch->specials.setup_page=1;/*so all text goes to this buffer instead ofch*/
     page_setup[0]=MED_NULL;
     global_color=1;
-    sprintf(log_buf,"TL(Total Levels) LV(Level) CC(Current Class) S(Sex)
-\r  TL Lv CC  S   PKs   Clan Name    Status......
-\r------------------------------------------------------------------------------
+    sprintf(log_buf,"TL(Total Levels) LV(Level) CC(Current Class) S(Sex)\n\
+\r  TL Lv CC  S   PKs   Clan Name    Status......\n\
+\r------------------------------------------------------------------------------\n\
 \r");
 	send_to_char(log_buf,ch);
     global_color=0;

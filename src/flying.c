@@ -450,8 +450,8 @@ int x;
 	number_of_rooms++;
 	world[x]->number=x;
 	world[x]->name=str_dup("FLYING STORAGE ROOM");
-	world[x]->description=str_dup("THIS ROOM IS WHERE WE STORE PEOPLE THAT ARE FLYING.  THEY DO NOT KNOW
-	OR REALIZE THEY ARE HERE.  PLEASE DO NOT TELL THEM :)
+	world[x]->description=str_dup("THIS ROOM IS WHERE WE STORE PEOPLE THAT ARE FLYING.  THEY DO NOT KNOW\n\
+	OR REALIZE THEY ARE HERE.  PLEASE DO NOT TELL THEM :)\n\
 	");	
     world[x]->stpFreight=NULL; 
     world[x]->room_afs=NULL;

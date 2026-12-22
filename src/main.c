@@ -27,6 +27,7 @@
 #include <sys/socket.h>
 #include <sys/wait.h>
 #include <netinet/in.h>
+#include <arpa/inet.h>
 #include <netdb.h>
 #include <sys/time.h>
 #include <fcntl.h>
@@ -105,7 +106,6 @@ extern void load_clan_info(void);
 extern void do_editor(struct char_data *ch, char *arg, int cmd);
 #if !defined(__FreeBSD__) && !defined(linux) && !defined(sun)
 extern int gettimeofday( struct timeval *tp, struct timezone *tzp );
-extern char * inet_ntoa( struct in_addr *in );
 #endif
 extern void load_dragon_crystal(void);
 extern void mob_non_combat_inteligence(void);
@@ -230,34 +230,34 @@ char *DIEDIEDIE=NULL;
 
     switch(STATUS){
 	case MCHECK_DISABLED:
-	    fprintf(stderr,"MCHECK_DISABLED:
-	    'mcheck' was not called before the first allocation.  No
-          consistency checking can be done.
+	    fprintf(stderr,"MCHECK_DISABLED:\n\
+	    'mcheck' was not called before the first allocation.  No\n\
+          consistency checking can be done.\n\
 	    ");
 	    break;
         case MCHECK_OK:
-            printf("MCHECK_OK
+            printf("MCHECK_OK\n\
             ");
             break;
         case MCHECK_HEAD:
-            fprintf(stderr,"MCHECK_HEAD:
-          The data immediately before the block was modified.  This
-          commonly happens when an array index or pointer is
-          decremented too far.
+            fprintf(stderr,"MCHECK_HEAD:\n\
+          The data immediately before the block was modified.  This\n\
+          commonly happens when an array index or pointer is\n\
+          decremented too far.\n\
             ");
             *DIEDIEDIE='V';
             break;
         case MCHECK_TAIL:
-            fprintf(stderr,"MCHECK_TAIL:
-          The data immediately after the block was modified.  This
-          commonly happens when an array index or pointer is
-          incremented too far.
+            fprintf(stderr,"MCHECK_TAIL:\n\
+          The data immediately after the block was modified.  This\n\
+          commonly happens when an array index or pointer is\n\
+          incremented too far.\n\
             ");
             *DIEDIEDIE='V';
             break;
         case MCHECK_FREE:
-            fprintf(stderr,"MCHECK_FREE:
-          The block was already freed.
+            fprintf(stderr,"MCHECK_FREE:\n\
+          The block was already freed.\n\
             ");
             *DIEDIEDIE='V';
             break;
@@ -1417,11 +1417,11 @@ int new_descriptor(int s)
 #define MAX_MED_PLAYERS 250
 
     if(open_descs>MAX_MED_PLAYERS){
-	 write_to_descriptor( desc,"
-WE ARE CURRENTLY LIMITED TO 250 PLAYERS ON AT ONCE.
-THIS PROBLEM WILL BE FIXED SHORTLY.
-YOU MAY LOG ON AFTER OTHERS LOG OFF.
-TRY BACK IN A FEW MINUTES.
+	 write_to_descriptor( desc,"\n\
+WE ARE CURRENTLY LIMITED TO 250 PLAYERS ON AT ONCE.\n\
+THIS PROBLEM WILL BE FIXED SHORTLY.\n\
+YOU MAY LOG ON AFTER OTHERS LOG OFF.\n\
+TRY BACK IN A FEW MINUTES.\n\
 ");
 /*
 	log_hd("## PLAYER DENIED, too many people on");
@@ -1440,28 +1440,28 @@ TRY BACK IN A FEW MINUTES.
     descriptor_list = newd;
 	sort_descriptors();
 
-sprintf(log_buf,"\n\r
-\r   ...       ... ...... .....    ...... ...... ...   ... ......    ...
-\r   ::::     :::: :::::: ::+::::  :::::: :::::: :::   ::: ::::+:   :::::
-\r   +:: :: +: ::+ ::+    +::  :+:   ::   +::    :+:   ::+   ::    +:: :+:
-\r   +:+  +:+  +:+ +:+    +:+  +:+   +:   +:+    +:+   +:+   +:    +:+ +:+
-\r   ++:   +   :++ :++:+  +:+  ++:   ++   ++:++  +:+   +#:   ++    ++: +++
-\r   ++#       +++ +++#+  #++  +++   #+   ++#++  ++#   +++   ++   ++++++#++
-\r   +#+       #++ +#+    +#+  ++#   +#   +#+    #++   +#+   +#   +#++#++#+
-\r   #+#       #+# +##    ##+  +##   ##   #+#     #+# +##    +#   ##+   #+#
-\r   ##+       ### ##+### +###+##  ###+## +####+   ##+##   ##+### #+#   ###
-\r   ###       ### ###### #####    ###### ######    ###    ###### ###   ###
-\r                               :::::: :::   :::
-\r                                +::+  :+:   ::+
-\r                                 ++   ++:   :+:
-\r                                 #+   #++   +#+
-\r                                 ##    #+# +##
-\r                                +##+    ##+##
+sprintf(log_buf,"\n\r\n\
+\r   ...       ... ...... .....    ...... ...... ...   ... ......    ...\n\
+\r   ::::     :::: :::::: ::+::::  :::::: :::::: :::   ::: ::::+:   :::::\n\
+\r   +:: :: +: ::+ ::+    +::  :+:   ::   +::    :+:   ::+   ::    +:: :+:\n\
+\r   +:+  +:+  +:+ +:+    +:+  +:+   +:   +:+    +:+   +:+   +:    +:+ +:+\n\
+\r   ++:   +   :++ :++:+  +:+  ++:   ++   ++:++  +:+   +#:   ++    ++: +++\n\
+\r   ++#       +++ +++#+  #++  +++   #+   ++#++  ++#   +++   ++   ++++++#++\n\
+\r   +#+       #++ +#+    +#+  ++#   +#   +#+    #++   +#+   +#   +#++#++#+\n\
+\r   #+#       #+# +##    ##+  +##   ##   #+#     #+# +##    +#   ##+   #+#\n\
+\r   ##+       ### ##+### +###+##  ###+## +####+   ##+##   ##+### #+#   ###\n\
+\r   ###       ### ###### #####    ###### ######    ###    ###### ###   ###\n\
+\r                               :::::: :::   :::\n\
+\r                                +::+  :+:   ::+\n\
+\r                                 ++   ++:   :+:\n\
+\r                                 #+   #++   +#+\n\
+\r                                 ##    #+# +##\n\
+\r                                +##+    ##+##\n\
 \r                               ######    ###");
 write_to_q(log_buf,&newd->output);
     write_to_q( "\n\rWelcome to MEDIEVIA!  Leading the way in M.U.D. development.\n\r", &newd->output );
     write_to_q( "Be sure to type HELP MEDIEVIA to see why there is no turning back.\n\r\n\r",&newd->output );
-    write_to_q("
+    write_to_q("\n\
  By what name are you known on Medievia? ", &newd->output );
 
     return(0);
@@ -1677,7 +1677,7 @@ void close_socket(struct descriptor_data *d)
     if (d->snoop.snoop_by)
     {
 	send_to_char(
-	    "Your victim is no longer among us.
+	    "Your victim is no longer among us.\n\
 	    \n\r",d->snoop.snoop_by );
 	d->snoop.snoop_by->desc->snoop.snooping = NULL;
     }
@@ -1939,7 +1939,7 @@ void act(char *str, int hide_invisible, struct char_data *ch,
 
     for (; to; to = to->next_in_room)
     {
-        if(!vict_obj)(struct char_data *) vict_obj=ch;
+        if(!vict_obj)vict_obj=ch;
 	if (to->desc 
 	    && (!IS_SET(ORIGINAL(to)->specials.plr_flags, PLR_WRITING))
 	    && ((to != ch) 

@@ -58,7 +58,7 @@ extern struct int_app_type int_app[26];
 extern struct wis_app_type wis_app[26];
 extern struct ban_t *ban_list;
 extern char wmfha[1300];
-extern char downtxt[1000];
+extern char downtxt[2048];
 extern int slot_rooms[];
 extern char use_hash_table;
 extern int igHolomade,igHoloReuse;
@@ -130,8 +130,8 @@ int x,y;
 	    }
 	}
     }
-    sprintf(log_buf,"
-    Total rooms%d Total MEM in rooms %d
+    sprintf(log_buf,"\n\
+    Total rooms%d Total MEM in rooms %d\n\
     Total rooms same %d MEM this takes up %d\n\r",totalr,total,samer,same);
     send_to_char(log_buf,ch);
 
@@ -729,7 +729,7 @@ void do_room(struct char_data *ch, char *argument, int cmd)
 	nope =  get_char_vis(ch,name);
         if(nope){
 	    if(!IS_NPC(nope)){
-		send_to_char("You cannot use ROOM Starting with a players name
+		send_to_char("You cannot use ROOM Starting with a players name\n\
 \rThis stops people from using room as a ventriloquist tool.\n\r",ch);
 		return;
 	    }
@@ -3122,9 +3122,9 @@ if (*name)  /* argument supplied. destroy single object or char */
 				ch->p->queryfunc=do_purge;
 				ch->p->querycommand=1000;
 				sprintf(ch->p->queryprompt,
-"%s[**WARNING**]%s -+= YOU ARE ABOUT TO PURGE A PLAYER =+- %s [**WARNING**]%s
-\r[THIS COMMAND WILL DELETE ALL THEIR EQUIPMENT] 
-\rEnter the players name to CONFIRM, press RETURN to abort.
+"%s[**WARNING**]%s -+= YOU ARE ABOUT TO PURGE A PLAYER =+- %s [**WARNING**]%s\n\
+\r[THIS COMMAND WILL DELETE ALL THEIR EQUIPMENT] \n\
+\rEnter the players name to CONFIRM, press RETURN to abort.\n\
 \r%s[Purging: (%s%s%s)]>%s", RED(ch),YEL(ch),RED(ch),CYN(ch),RED(ch),YEL(ch),GET_NAME(vict),RED(ch),NRM(ch));
 				return;
 		}	
@@ -4109,9 +4109,9 @@ char *tmstr;
 	if(!*name)
 	{
 	    /* list the sites banned */
-	    send_to_char("
-   SITE                    GOD         TIME DATE
-____________________________________________________________________________
+	    send_to_char("\n\
+   SITE                    GOD         TIME DATE\n\
+____________________________________________________________________________\n\
 ",ch);
 	    if(ban_list==(struct ban_t*)NULL){
 		    send_to_char("There are no sites banned at this time.\n\r",ch);
@@ -4132,9 +4132,9 @@ ____________________________________________________________________________
 	      }
 	  }
 	if(!buf||!buf[0]){
-	    send_to_char("
-You must give a reason, which people at that site will see....
-SYNTAX:  ban site reason
+	    send_to_char("\n\
+You must give a reason, which people at that site will see....\n\
+SYNTAX:  ban site reason\n\
 EXAMPLE: ban 123.456.789 The player Bozo keeps spamming channels\n\r",ch);
 	    return;
 	}

@@ -141,9 +141,9 @@ void do_pigeon(struct char_data *stpCh, char *szpArg, int iCmd)
 	extract_obj(stpPaper);
 	global_color=36;
 	send_to_char("A small imp appears in a puff of smoke and takes your message.\r\n",stpCh);
-	act("
-\rA billowing cloud of purple smoke seeps from the ground and a small imp 
-\rappears. It snatches a message from $n's hand and disappears with the 
+	act("\n\
+\rA billowing cloud of purple smoke seeps from the ground and a small imp \n\
+\rappears. It snatches a message from $n's hand and disappears with the \n\
 \rfading smoke.",FALSE,stpCh,0,0,TO_ROOM);
 	global_color=0;
 	return;
@@ -170,9 +170,9 @@ void deliver_message(struct pigeon_message_data *stpMes, struct char_data *stpCh
 	sprintf(buf, "A small, rolled-up note from %s",stpMes->szpSender);
 	stpPaper->short_description = str_dup(buf);
 	global_color=36;
-	act("
-\rA billowing cloud of purple smoke seeps up through the ground.  A small
-\rimp appears and give a rolled piece of parchment to $n.  It then vanishes
+	act("\n\
+\rA billowing cloud of purple smoke seeps up through the ground.  A small\n\
+\rimp appears and give a rolled piece of parchment to $n.  It then vanishes\n\
 \rwith the fading cloud of smoke.",FALSE,stpCh,0,0,TO_ROOM);
 	send_to_char("An imp appears and gives you a message.\r\n",stpCh);
 	global_color=0;

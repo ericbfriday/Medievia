@@ -355,7 +355,11 @@ void set_to_lower(char *out, char *in);
 void char_to_room(CHAR_DATA *ch, int room);
 void do_start(CHAR_DATA *ch);
 #ifndef __FreeBSD__
+#ifdef linux
+#include <crypt.h>
+#else
 char *crypt(char *key, char *salt);
+#endif
 #endif
 void char_from_room(CHAR_DATA *ch);
 void obj_from_obj(struct obj_data *obj);

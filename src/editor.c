@@ -83,22 +83,22 @@ void show_menu(struct char_data *ch)
 }
 void send_menu(struct char_data *ch)
 {
-		sprintf(log_buf,"
-\r          -=<(Medievia Editor)>=-
-\r                 (E)dit
-\r                 (S)ave
-\r                (J)ustify
-\r               Edit (L)ine
-\r              (I)nsert line
-\r             (W)ipe it clean
-\r            Search & (R)eplace
-\r           Look at (T)ext as is
-\r          Swap text with (P)aper
-\r            Spelling (C)hecker
-\r               (D)elete line
-\r                 (A)bort!
-\r                  (H)elp
-\r                  (M)enu
+		sprintf(log_buf,"\n\
+\r          -=<(Medievia Editor)>=-\n\
+\r                 (E)dit\n\
+\r                 (S)ave\n\
+\r                (J)ustify\n\
+\r               Edit (L)ine\n\
+\r              (I)nsert line\n\
+\r             (W)ipe it clean\n\
+\r            Search & (R)eplace\n\
+\r           Look at (T)ext as is\n\
+\r          Swap text with (P)aper\n\
+\r            Spelling (C)hecker\n\
+\r               (D)elete line\n\
+\r                 (A)bort!\n\
+\r                  (H)elp\n\
+\r                  (M)enu\n\
 \r");
 send_to_char(log_buf,ch);
 }
@@ -315,8 +315,8 @@ int x,y;
                 return;
 	    case 'R':
 	    case 'r':
-		strcpy(ch->p->queryprompt2,"\n\rType in the word to search and replace,
-\rExample: willow Willow Tree.  willow will be replaced with Willow Tree.
+		strcpy(ch->p->queryprompt2,"\n\rType in the word to search and replace,\n\
+\rExample: willow Willow Tree.  willow will be replaced with Willow Tree.\n\
 \rSearch is sensitive, use exact capitalization> ");
                 ch->internal_use2=1007;
 		return;

@@ -3654,7 +3654,7 @@ int room,hours;
     	rap->next=world[room]->room_afs; 
     	world[room]->room_afs=rap; 
 	send_to_char("You concentrate deep...feeling the area..anchoring yourself...\n\r",ch);
-	send_to_room("
+	send_to_room("\n\
            ______...-----===***BOOOOOOOOOM!***===-----...______\n\r",ch->in_room);
 	send_to_room("A dazzling shield of energy erupts and grows in size, surrounding the area.\n\r",room);
 	break; 
@@ -3739,23 +3739,23 @@ int obj_num=0;
 		send_to_char("There doesn't seem to be enough blood here..\n\r",ch);
 		return;
 	    }
-	    act("$n throws $s hands up and $s hands start bleeding terribly.
+	    act("$n throws $s hands up and $s hands start bleeding terribly.\n\
 ",TRUE,ch,0,0,TO_ROOM);
-	    send_to_char("You throw your hands up in the air and they start bleeding terribly..\n\r
+	    send_to_char("You throw your hands up in the air and they start bleeding terribly..\n\r\n\
 ",ch);
 	    remove_blood(ch->in_room,4);
 	    unequip_char( ch, HOLD ); 
 	    extract_obj(obj);
 	    obj=read_object(obj_num,REAL);
 	    obj_to_char(obj,ch);
-	    act("
-$n scribes some symbols on the paper with some blood and utters some words..
-$e rolls the new scroll up and utters more words....
+	    act("\n\
+$n scribes some symbols on the paper with some blood and utters some words..\n\
+$e rolls the new scroll up and utters more words....\n\
 You feel sudden VERTIGO just as the scroll turns bright yellow for a moment!",TRUE,ch,0,0,TO_ROOM);
-	    send_to_char("
-You scribe some symbols on the paper with some blood and utter the words...
-As you roll the new scroll up you FOCUS .......uttering words as they appear
-in your head...your senses go haywire..vertigo slams into you....
+	    send_to_char("\n\
+You scribe some symbols on the paper with some blood and utter the words...\n\
+As you roll the new scroll up you FOCUS .......uttering words as they appear\n\
+in your head...your senses go haywire..vertigo slams into you....\n\
 You open your eyes just as the scroll cools down...you smile.\n\r",ch);
 	    break;
 	default:
@@ -4098,14 +4098,14 @@ struct char_data *p;
 	 	return;
 	    }
 	    global_color=32;
-	    act("$n Throws $s hands high in the air...Thunder rolls close by....
-You GASP as $e starts bleeding all over....
+	    act("$n Throws $s hands high in the air...Thunder rolls close by....\n\
+You GASP as $e starts bleeding all over....\n\
 ",TRUE,ch,0,0,TO_ROOM);
 	    
 	    remove_blood(ch->in_room,10);
 	    for(p=world[ch->in_room]->people;p;p=p->next_in_room){
 		if(!IS_NPC(p)){
-		    send_to_char("
+		    send_to_char("\n\
 Your blood HEATS up..you see red.\n\r",p);
 		    GET_HIT(p)=GET_MAX_HIT(p);
 		}
@@ -5557,10 +5557,10 @@ char dir,buf[20];
     gate_room=ch->in_room;
     gate_dir=dir;
     global_color=33;
-    send_to_room("
-The temperature in the area drops below zero.......then....
-                    <<<<* CRACK *>>>>
-A sudden wind almost knock you over..you notice a strange portal...
+    send_to_room("\n\
+The temperature in the area drops below zero.......then....\n\
+                    <<<<* CRACK *>>>>\n\
+A sudden wind almost knock you over..you notice a strange portal...\n\
 ",ch->in_room);
     global_color=0;
 }

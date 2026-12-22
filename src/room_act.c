@@ -187,202 +187,202 @@ void setup_raction_design(void)
 /* chatter */
 
 raction_design[0].chance=str_dup(
-"
-CHANCE:
-Enter the percentage 1-100 of this chatter firing.  Remember a lot of
-Chatter actions have a 100 percent chance as they are just text talking
-about another action that just happened.  The chatter is also a good
-way of using chance to start a whole squence though.
+"\n\
+CHANCE:\n\
+Enter the percentage 1-100 of this chatter firing.  Remember a lot of\n\
+Chatter actions have a 100 percent chance as they are just text talking\n\
+about another action that just happened.  The chatter is also a good\n\
+way of using chance to start a whole squence though.\n\
 Enter 1-100 for the % chance of firing> ");
 raction_design[0].chance_next=METHOD;
 
 raction_design[0].method=str_dup(
-"
-METHOD:
-Select a METHOD.  ROOM means this action will roll the chance die just
-once and everyone in room will see the same CHATTER text.  With the PLAYER
-method, the text can be to_room and to_char.  The Player method as in all
-other action will split the FOLLOWING sequences up, each action following
-will be duplicated and ran for each player in the room.
-1-PLAYER
-2-ROOM
+"\n\
+METHOD:\n\
+Select a METHOD.  ROOM means this action will roll the chance die just\n\
+once and everyone in room will see the same CHATTER text.  With the PLAYER\n\
+method, the text can be to_room and to_char.  The Player method as in all\n\
+other action will split the FOLLOWING sequences up, each action following\n\
+will be duplicated and ran for each player in the room.\n\
+1-PLAYER\n\
+2-ROOM\n\
 Select a number 1 or 2> ");
 raction_design[0].method_next=ARG1;
 
 raction_design[0].arg1=str_dup(
-"
-ARG1:
-ROOM #, if this chatter text will happen in this room, type in 0,
-else, if for some reason you want to have text show in another room
-like You hear a major battle from the north.. enter in the room number
-that you wish this chatter to display.
+"\n\
+ARG1:\n\
+ROOM #, if this chatter text will happen in this room, type in 0,\n\
+else, if for some reason you want to have text show in another room\n\
+like You hear a major battle from the north.. enter in the room number\n\
+that you wish this chatter to display.\n\
 Enter the room number> ");
 raction_design[0].arg1_next=TEXT1;
 
 raction_design[0].text1=str_dup(
-"
-TEXT1:
-Enter in your chatter text....
-If method was ROOM then this is what the room will see...
-If this action or any previous action in this sequence was a PLAYER method,
-the text here will be shown to everyone in the room except the player the
-sequence is working on.  Any %n in the text will be filled with that players
-name. Example: You see %n get hit by the rock slide and fall off the cliff.
+"\n\
+TEXT1:\n\
+Enter in your chatter text....\n\
+If method was ROOM then this is what the room will see...\n\
+If this action or any previous action in this sequence was a PLAYER method,\n\
+the text here will be shown to everyone in the room except the player the\n\
+sequence is working on.  Any %n in the text will be filled with that players\n\
+name. Example: You see %n get hit by the rock slide and fall off the cliff.\n\
 ");
 raction_design[0].text1_next=TEXT2;
 
 raction_design[0].text2=str_dup(
-"
-TEXT2:
-This is what the PLAYER will see. Example:
-Your hit by a boulder and go flying....
-If the method was ROOM and no previous action was method PLAYER, 
-This field will not be used so just @ it. Otherwise the previous text
-will be what the room seen and this is what the victim player will see.
+"\n\
+TEXT2:\n\
+This is what the PLAYER will see. Example:\n\
+Your hit by a boulder and go flying....\n\
+If the method was ROOM and no previous action was method PLAYER, \n\
+This field will not be used so just @ it. Otherwise the previous text\n\
+will be what the room seen and this is what the victim player will see.\n\
 ");
 raction_design[0].text2_next=END;
 
 /*start action in timing Q*/
 raction_design[3].chance=str_dup(
-"
-CHANCE:
-Enter the percentage 1-100 of putting the action on the timing Q.
-This will almost always be 100.  You may have a complicated sequence
-following where this is not 100 and depending on scenarios, another is
-put on 1 later, that later sequence should at some point start the whole
-scenario over....
+"\n\
+CHANCE:\n\
+Enter the percentage 1-100 of putting the action on the timing Q.\n\
+This will almost always be 100.  You may have a complicated sequence\n\
+following where this is not 100 and depending on scenarios, another is\n\
+put on 1 later, that later sequence should at some point start the whole\n\
+scenario over....\n\
 Enter 1-100 for the % chance of firing> ");
 raction_design[3].chance_next=METHOD;
 
 raction_design[3].method=str_dup(
-"
-METHOD:
-Enter the method. A Room method means this and the following action will
-start as just one copy of sequence with the chance die being rolled once.
-A Player method will make ALL following actions be duplicated for each
-player.
-Enter 1-Player
-      2-Room
+"\n\
+METHOD:\n\
+Enter the method. A Room method means this and the following action will\n\
+start as just one copy of sequence with the chance die being rolled once.\n\
+A Player method will make ALL following actions be duplicated for each\n\
+player.\n\
+Enter 1-Player\n\
+      2-Room\n\
 Enter the number 1 or 2> ");
 raction_design[3].method_next=ARG1;
 
 raction_design[3].arg1=str_dup(
-"
-ARG1:
-Enter the action number to put on the timing Q.  Remember, no checking
-is done by the code, so enter a valid action or the thing will not start.
+"\n\
+ARG1:\n\
+Enter the action number to put on the timing Q.  Remember, no checking\n\
+is done by the code, so enter a valid action or the thing will not start.\n\
 Enter the action number> ");
 raction_design[3].arg1_next=ARG2;
 
 raction_design[3].arg2=str_dup(
-"
-ARG2:
-Enter in the number of seconds from now that the action should fire.
-You can introduce an amount of randomness here also.  If you want enter in
-here the MINimum number of seconds and on the next prompt enter in the
-MAXimum number of seconds. The code will throw a die and pick the time.
-Otherwise just enter the exact seconds and on next prompt enter 0.
+"\n\
+ARG2:\n\
+Enter in the number of seconds from now that the action should fire.\n\
+You can introduce an amount of randomness here also.  If you want enter in\n\
+here the MINimum number of seconds and on the next prompt enter in the\n\
+MAXimum number of seconds. The code will throw a die and pick the time.\n\
+Otherwise just enter the exact seconds and on next prompt enter 0.\n\
 Enter # seconds> ");
 raction_design[3].arg2_next=ARG3;
 
 raction_design[3].arg3=str_dup(
-"
-ARG3:
-Enter in the MAXimum # of seconds, make sure this number is GREATER than
-the previous number.
-If there is no randomness, just enter 0 here.
+"\n\
+ARG3:\n\
+Enter in the MAXimum # of seconds, make sure this number is GREATER than\n\
+the previous number.\n\
+If there is no randomness, just enter 0 here.\n\
 Enter # seconds> ");
 raction_design[3].arg3_next=END;
 
 /*make two way door*/
 raction_design[20].chance=str_dup(
-"
-CHANCE:
-Enter the percentage 1-100 of making the two way door.
-This will almost always be 100.  You may have a complicated sequence
-following where this is not 100 and depending on scenarios, another is
-put on 1 later, that later sequence should at some point start the whole
-scenario over....
+"\n\
+CHANCE:\n\
+Enter the percentage 1-100 of making the two way door.\n\
+This will almost always be 100.  You may have a complicated sequence\n\
+following where this is not 100 and depending on scenarios, another is\n\
+put on 1 later, that later sequence should at some point start the whole\n\
+scenario over....\n\
 Enter 1-100 for the % chance of firing> ");
 raction_design[20].chance_next=ARG1;
 
 raction_design[20].arg1=str_dup(
-"
-ARG1:
-Enter the room number where exit is FROM. Remember, no checking is done.
+"\n\
+ARG1:\n\
+Enter the room number where exit is FROM. Remember, no checking is done.\n\
 Enter the from room number to make the exit> ");
 raction_design[20].arg1_next=ARG2;
 
 raction_design[20].arg2=str_dup(
-"
-ARG2:
-Enter the number corisponding to the direction the exit will be made.
-Remember, no exit must be there, if there is, no action will be taken.
-0-North 1-East 2-South 3-West 4-Up 5-Down
+"\n\
+ARG2:\n\
+Enter the number corisponding to the direction the exit will be made.\n\
+Remember, no exit must be there, if there is, no action will be taken.\n\
+0-North 1-East 2-South 3-West 4-Up 5-Down\n\
 Enter the number for direction>  ");
 raction_design[20].arg2_next=ARG3;
 
 raction_design[20].arg3=str_dup(
-"
-ARG3:
-Enter the room number the exit goes TO. Remember no checking is done to see
-if the room exists or if an exit in the reverse direction exists.
+"\n\
+ARG3:\n\
+Enter the room number the exit goes TO. Remember no checking is done to see\n\
+if the room exists or if an exit in the reverse direction exists.\n\
 Enter the room number the exit will go TO> ");
 raction_design[20].arg3_next=END;
 
 /*delete door one way*/
 raction_design[21].chance=str_dup(
-"
-CHANCE:
-Enter the percentage 1-100 of deleting the exit.
-This will almost always be 100.  You may have a complicated sequence
-following where this is not 100 and depending on scenarios, another is
-put on 1 later, that later sequence should at some point start the whole
-scenario over....
+"\n\
+CHANCE:\n\
+Enter the percentage 1-100 of deleting the exit.\n\
+This will almost always be 100.  You may have a complicated sequence\n\
+following where this is not 100 and depending on scenarios, another is\n\
+put on 1 later, that later sequence should at some point start the whole\n\
+scenario over....\n\
 Enter 1-100 for the % chance of firing> ");
 raction_design[21].chance_next=ARG1;
 
 raction_design[21].arg1=str_dup(
-"
-ARG1:
-Enter the room number where the exit will be deleted.  Remember this deletes
-the exit ONW WAY ONLY.  If you want to kill both ways you will need two
-actions, one for each direction.
+"\n\
+ARG1:\n\
+Enter the room number where the exit will be deleted.  Remember this deletes\n\
+the exit ONW WAY ONLY.  If you want to kill both ways you will need two\n\
+actions, one for each direction.\n\
 Enter the room number where exit is deleted> ");
 
 raction_design[21].arg1_next=ARG2;
 
 raction_design[21].arg2=str_dup(
-"
-ARG2:
-Enter the direction of the exit to delete.
-0-North 1-East 2-South 3-West 4-Up 5-Down
+"\n\
+ARG2:\n\
+Enter the direction of the exit to delete.\n\
+0-North 1-East 2-South 3-West 4-Up 5-Down\n\
 Enter the number for the direction to delete> ");
 raction_design[21].arg2_next=END;
 
 /*zone chatter */
 raction_design[22].chance=str_dup(
-"
-CHANCE:
-Enter the percentage 1-100 of this chatter firing.  Remember a lot of
-Chatter actions have a 100 percent chance as they are just text talking
-about another action that just happened.  The chatter is also a good
-way of using chance to start a whole squence though.
+"\n\
+CHANCE:\n\
+Enter the percentage 1-100 of this chatter firing.  Remember a lot of\n\
+Chatter actions have a 100 percent chance as they are just text talking\n\
+about another action that just happened.  The chatter is also a good\n\
+way of using chance to start a whole squence though.\n\
 Enter 1-100 for the % chance of firing> ");
 raction_design[22].chance_next=ARG1;
 
 raction_design[22].arg1=str_dup(
-"
-ARG1:
-Enter the zone number to show text in..
+"\n\
+ARG1:\n\
+Enter the zone number to show text in..\n\
 Enter the zone number> ");
 raction_design[22].arg1_next=TEXT1;
 
 raction_design[22].text1=str_dup(
-"
-TEXT1:
-Enter in your chatter text....
-Everyone in zone will see this.
+"\n\
+TEXT1:\n\
+Enter in your chatter text....\n\
+Everyone in zone will see this.\n\
 ");
 raction_design[22].text1_next=END;
 
@@ -410,18 +410,18 @@ void do_editroom_actions(struct char_data *ch, char *argument, int cmd)
         global_color=0;
         ch->p->queryfunc=do_editroom_actions;
         strcpy(ch->p->queryprompt,
-         "
- 1-Make a NEW Action
- 2-Show an action in DETAIL
- 3-Delete an Action
- 4-Link an Action to an Action(fired)
- 5-Link an Action to an Action(not-fired)
- 6-List Actions in this room
- 7-Put Action in Time Start
- 8-Remove Action from Time Start
- 9-Make an action AUTOSTART when game starts
-10-Save all actions.
-q-Done
+         "\n\
+ 1-Make a NEW Action\n\
+ 2-Show an action in DETAIL\n\
+ 3-Delete an Action\n\
+ 4-Link an Action to an Action(fired)\n\
+ 5-Link an Action to an Action(not-fired)\n\
+ 6-List Actions in this room\n\
+ 7-Put Action in Time Start\n\
+ 8-Remove Action from Time Start\n\
+ 9-Make an action AUTOSTART when game starts\n\
+10-Save all actions.\n\
+q-Done\n\
 Make a selection> ");
         ch->p->querycommand=10;
         return;
@@ -453,7 +453,7 @@ Make a selection> ");
 		ch->p->querycommand=13;
 		ch->internal_use=number;
 		x=number=0;
-		strcpy(ch->p->queryprompt,"
+		strcpy(ch->p->queryprompt,"\n\
                          Select the Action TYPE\n\r");
 		while(raction_list[x][0]!='$'){
 		    sprintf(ch->p->queryprompt+strlen(ch->p->queryprompt),
@@ -462,7 +462,7 @@ Make a selection> ");
                		strcat(ch->p->queryprompt, "\n\r");
 	    	    x++;
 		}
-		strcat(ch->p->queryprompt,"
+		strcat(ch->p->queryprompt,"\n\
 Select the action TYPE> ");
 		return;
 	   case 2: /*Shoe in detail*/
@@ -484,7 +484,7 @@ Select the action TYPE> ");
 	   case 6:
 		send_to_char("\n\r\n\r			    ROOM ACTIONS\n\r",ch);
 		send_to_char(
-"Action  Fired   NotFired  Chance    Method         Action-Type
+"Action  Fired   NotFired  Chance    Method         Action-Type\n\
 ---------------------------------------------------------------------\n\r",ch);
 		for(number=0;number<MAX_RACTION;number++)
 		   if(ractions[number]&&ractions[number]->in_room==ch->in_room){

@@ -236,9 +236,9 @@ char flag;
     if(world[room]->sector_type==SECT_WATER_NOSWIM){
 	if(moveables->type==WATER_REAPER){
 	    global_color=33;
-	    send_to_room("
-The Water Reaper touches the lake and instantly looses its tension.
-It collapses in a splash and becomes just more water in the lake.
+	    send_to_room("\n\
+The Water Reaper touches the lake and instantly looses its tension.\n\
+It collapses in a splash and becomes just more water in the lake.\n\
 ",room);
 	    global_color=0;
 	    moveables=my_free(moveables);
@@ -247,9 +247,9 @@ It collapses in a splash and becomes just more water in the lake.
     }
     if(moveables->type==WIND_TUNNEL){
 	global_color=32;
-	send_to_room("
-ROARING WIND FLOODS THE AREA.....YOU ARE BOMBARDED BY ROCK AND STONE...
-THE GROUND SHAKES ...  WALLS RUMBLE...  You hear screaming....  then..
+	send_to_room("\n\
+ROARING WIND FLOODS THE AREA.....YOU ARE BOMBARDED BY ROCK AND STONE...\n\
+THE GROUND SHAKES ...  WALLS RUMBLE...  You hear screaming....  then..\n\
 \n\r",room);
 	if(moveables->age>10){
 	for(p=world[room]->people;p;p=pn){
@@ -559,14 +559,14 @@ char buf2[MAX_INPUT_LENGTH];
 			}
 			one_argument(arg,buf2);
 			if(!buf2 || !*buf2) {
-				send_to_char("
-\rYou need to specify the object that you wish to have it's life increased.
-\rExample: offer 650 bloodstone
-\rIMPORTANT: Make sure you SPECIFY the correct item in your inventory so if you
-\rhave more than one item with the same name, make sure you are increasing
-\rthe life in the correct time.. There will be no refunds for people who
-\rincrease the life on the life of the wrong item.. If you had two stones 
-\ryour inventory and you wished to increase the life of the second you would
+				send_to_char("\n\
+\rYou need to specify the object that you wish to have it's life increased.\n\
+\rExample: offer 650 bloodstone\n\
+\rIMPORTANT: Make sure you SPECIFY the correct item in your inventory so if you\n\
+\rhave more than one item with the same name, make sure you are increasing\n\
+\rthe life in the correct time.. There will be no refunds for people who\n\
+\rincrease the life on the life of the wrong item.. If you had two stones \n\
+\ryour inventory and you wished to increase the life of the second you would\n\
 \rtype: offer 650 2.stone.\r\n",ch);
 				return(TRUE);
 			}
@@ -590,9 +590,9 @@ char buf2[MAX_INPUT_LENGTH];
 			ch->specials.eggs -= 650;
 			obj->iDetLife += 3888000; /* 40 Days */
 			obj->iLastDet = -1;
-			send_to_char("
-The wizard makes several motions with his hands and says a short encantment.
-The room glows with a blinding white light focused on the object. You see
+			send_to_char("\n\
+The wizard makes several motions with his hands and says a short encantment.\n\
+The room glows with a blinding white light focused on the object. You see\n\
 the life power slowly seep into the object. \r\n",ch);
 			act("The room is filled with a blinding white white light.",TRUE,ch,0,0,TO_ROOM);
 			return(TRUE);
@@ -674,14 +674,14 @@ the life power slowly seep into the object. \r\n",ch);
 	return(TRUE);
     }
     if(cmd==59){/*list*/
-	send_to_char("
-#EGGS  REWARD
--------------
-  40   Become one year younger.
- 500   30 Practices to help you better fight the war.
- 650   Will add a month and a half to a objects life. Make sure to do a
-       a 'HELP EQLIFE'  before receiving this award. 
-1000   Vryce will make you REBORN into a new class(MULTICLASS).
+	send_to_char("\n\
+#EGGS  REWARD\n\
+-------------\n\
+  40   Become one year younger.\n\
+ 500   30 Practices to help you better fight the war.\n\
+ 650   Will add a month and a half to a objects life. Make sure to do a\n\
+       a 'HELP EQLIFE'  before receiving this award. \n\
+1000   Vryce will make you REBORN into a new class(MULTICLASS).\n\
 ",ch);
 	return(TRUE);
     }
@@ -734,13 +734,13 @@ int room=0;
 			room=grid[world[m->in_room]->pressure_mod][world[m->in_room]->temperature_mod][world[m->in_room]->mount_restriction+1];
 		if(room<MAX_ROOM-5000||!world[room])return(FALSE);
 		global_color=33;
-		send_to_room("
-The huge caveray Slides away...THAT WAS NO FLOOR YOU WERE ON!
-OOOOoooooooh!
-You fall down into the unknown...
+		send_to_room("\n\
+The huge caveray Slides away...THAT WAS NO FLOOR YOU WERE ON!\n\
+OOOOoooooooh!\n\
+You fall down into the unknown...\n\
 ",m->in_room);
-		send_to_room("
-The ceiling above opens and people fall through!
+		send_to_room("\n\
+The ceiling above opens and people fall through!\n\
 ",room);	
 		global_color=0;
 	   }
@@ -768,13 +768,13 @@ int room=0;
 				room=grid[world[m->in_room]->pressure_mod][world[m->in_room]->temperature_mod][world[m->in_room]->mount_restriction-1];
 				if(room<MAX_ROOM-1000||!world[room])return(FALSE);
 				global_color=33;
-				send_to_room("
-The Whirlwind moves Towards you!.....WWWwwWWwWWWWSSHSHSHSsshhSSSHHH!
-OOOOoooooooh!
-You fling upward into the unknown...
+				send_to_room("\n\
+The Whirlwind moves Towards you!.....WWWwwWWwWWWWSSHSHSHSsshhSSSHHH!\n\
+OOOOoooooooh!\n\
+You fling upward into the unknown...\n\
 ",m->in_room);
-				send_to_room("
-A LOUD rush of air Pounds into the area and people appear!
+				send_to_room("\n\
+A LOUD rush of air Pounds into the area and people appear!\n\
 ",room);	
 				global_color=0;
 			}
@@ -1487,7 +1487,7 @@ int s;
 
 void analyze_room4(void)
 {
-int x,y,z,c;
+int x,y,z,c,tries;
 
     for(z=0;z<MAX_Z;z++){
 	for(y=1;y<MAX_Y-1;y++){
@@ -1509,31 +1509,37 @@ int x,y,z,c;
 	    }
 	}
     }
+    tries=0;
     c=0;
-    while(c<50){
-	x=number(0,MAX_X);
-	y=number(0,MAX_Y);
-	z=number(0,MAX_Z);
+    while(c<50 && tries<100000){
+	tries++;
+	x=number(0,MAX_X-1);
+	y=number(0,MAX_Y-1);
+	z=number(0,MAX_Z-1);
 	if(type[x][y][z]=='2'&&grid[x][y][z]&&grid[x][y][z]>MAX_ROOM-5000&&grid[x][y][z]<MAX_ROOM){
 	    c++;
 	    type[x][y][z]='P';
 	}
     }
+    tries=0;
     c=0;
-    while(c<70){
-	x=number(0,MAX_X);
-	y=number(0,MAX_Y);
-	z=number(0,MAX_Z);
+    while(c<70 && tries<100000){
+	tries++;
+	x=number(0,MAX_X-1);
+	y=number(0,MAX_Y-1);
+	z=number(0,MAX_Z-1);
 	if(type[x][y][z]=='2'&&grid[x][y][z]&&grid[x][y][z]>MAX_ROOM-5000&&grid[x][y][z]<MAX_ROOM){
 	    c++;
 	    type[x][y][z]='M';
 	}
     }
+    tries=0;
     c=0;
-    while(c<50){
-	x=number(0,MAX_X);
-	y=number(0,MAX_Y);
-	z=number(0,MAX_Z);
+    while(c<50 && tries<100000){
+	tries++;
+	x=number(0,MAX_X-1);
+	y=number(0,MAX_Y-1);
+	z=number(0,MAX_Z-1);
 	if(type[x][y][z]=='2'&&grid[x][y][z]&&grid[x][y][z]>MAX_ROOM-5000&&grid[x][y][z]<MAX_ROOM){
 	    c++;
 	    type[x][y][z]='R';
@@ -1854,24 +1860,24 @@ int x,y,z,a,b,c;
 	populate_catacombs();
 	link_catacombs();
 	iHighRoom=get_next_number();
-	fprintf(stderr,"
-TEMPLATE CODES FOR CATACOMB MAP
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-L=Lake
-B=Beach to Lake
-C=Cavern
-V=VERTICAL up/down across LEVELS
-H=HUGE Cavern
-I=ISLAND in the middle of a lake
-S=Stream in tunnel you swim through UNDERWATER
-h=Hole where you enter/exit STREAM(up/down)
-E=Entrance to the catacombs
-M=Cave Manatite room
-R=Cave Correl room
-b=Bend in the Tunnal
-W=Waterfall
-P=Cave Paintings
-
+	fprintf(stderr,"\n\
+TEMPLATE CODES FOR CATACOMB MAP\n\
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\
+L=Lake\n\
+B=Beach to Lake\n\
+C=Cavern\n\
+V=VERTICAL up/down across LEVELS\n\
+H=HUGE Cavern\n\
+I=ISLAND in the middle of a lake\n\
+S=Stream in tunnel you swim through UNDERWATER\n\
+h=Hole where you enter/exit STREAM(up/down)\n\
+E=Entrance to the catacombs\n\
+M=Cave Manatite room\n\
+R=Cave Correl room\n\
+b=Bend in the Tunnal\n\
+W=Waterfall\n\
+P=Cave Paintings\n\
+\n\
 ");
 	for(level=0;level<MAX_Z;level++){
 		sprintf(log_buf,"Built Catacomb LEVEL %d  %dx%d %d rooms\n",level,MAX_X,MAX_Y,rooms[level]);

@@ -69,10 +69,10 @@ void do_auction(struct char_data *ch, char *argument, int cmd)
     char buf[MAX_STRING_LENGTH];
 
     if(get_total_level(ch)<6){
-	send_to_char("
-\rSorry due to the abusive people in the world, we have made it so you 
-\rcannot auction till level 6. At that point we will know that you are 
-\rserious about the mud and are not here just to cause trouble, if you 
+	send_to_char("\n\
+\rSorry due to the abusive people in the world, we have made it so you \n\
+\rcannot auction till level 6. At that point we will know that you are \n\
+\rserious about the mud and are not here just to cause trouble, if you \n\
 \rneed to speak to a god use the PRAY command.\n\r",ch);
 	return;
     }    
@@ -128,10 +128,10 @@ void do_discuss(struct char_data *ch, char *argument, int cmd)
 
     if(!ch||!argument)return;
     if(get_total_level(ch)<6){
-	send_to_char("
-Sorry due to the abusive people in the world, we have made it so you 
-cannot discuss till level 6. At that point we will know that you are 
-serious about the mud and are not here just to cause trouble, if you 
+	send_to_char("\n\
+Sorry due to the abusive people in the world, we have made it so you \n\
+cannot discuss till level 6. At that point we will know that you are \n\
+serious about the mud and are not here just to cause trouble, if you \n\
 need to speak to a god use the PRAY command.\n\r",ch);
 	return;
     }    
@@ -199,10 +199,10 @@ void do_quest(struct char_data *ch, char *argument, int cmd)
 
     if(!ch||!argument)return;
     if(get_total_level(ch)<6){
-	send_to_char("
-Sorry due to the abusive people in the world, we have made it so you 
-cannot quest till level 6. At that point we will know that you are 
-serious about the mud and are not here just to cause trouble, if you 
+	send_to_char("\n\
+Sorry due to the abusive people in the world, we have made it so you \n\
+cannot quest till level 6. At that point we will know that you are \n\
+serious about the mud and are not here just to cause trouble, if you \n\
 need to speak to a god use the PRAY command.\n\r",ch);
 	return;
     }    
@@ -273,10 +273,10 @@ void do_gossip(struct char_data *ch, char *argument, int cmd)
     if(!ch||!argument)return;
 
     if(get_total_level(ch)<6&&!IS_NPC(ch)){
-	send_to_char("
-Sorry due to the abusive people in the world, we have made it so you 
-cannot gossip till level 6. At that point we will know that you are 
-serious about the mud and are not here just to cause trouble, if you 
+	send_to_char("\n\
+Sorry due to the abusive people in the world, we have made it so you \n\
+cannot gossip till level 6. At that point we will know that you are \n\
+serious about the mud and are not here just to cause trouble, if you \n\
 need to speak to a god use the PRAY command.\n\r",ch);
 	return;
     }
@@ -609,10 +609,10 @@ void do_shout(struct char_data *ch, char *argument, int cmd)
     if(!ch||!argument)return;
 
     if( !IS_NPC(ch) && (get_total_level(ch)<3) ){
-	send_to_char("
-\rSorry due to the abusive people in the world, we have made it so you 
-\rcannot shout till level 3. At that point we will know that you are 
-\rserious about the mud and are not here just to cause trouble, if you 
+	send_to_char("\n\
+\rSorry due to the abusive people in the world, we have made it so you \n\
+\rcannot shout till level 3. At that point we will know that you are \n\
+\rserious about the mud and are not here just to cause trouble, if you \n\
 \rneed to speak to a god use the PRAY command.\n\r",ch);
 	return;
     }    
