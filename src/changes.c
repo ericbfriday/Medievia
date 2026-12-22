@@ -109,19 +109,19 @@ void do_grep(struct char_data *ch, char *argument, int cmd)
     if (IS_NPC(ch))
 	return;
     if(!argument||!argument[0]){
-	send_to_char("SYNTAX>  grep texttosearchfor command args
-\rexample: grep fight who
-\rexample: grep MAG who
-\rexample: grep vryce l board
+	send_to_char("SYNTAX>  grep texttosearchfor command args\n\
+\rexample: grep fight who\n\
+\rexample: grep MAG who\n\
+\rexample: grep vryce l board\n\
 \rnotice it is NOT case sensitive\n\r",ch);
 	return;
     }
     half_chop(argument,text,buf);
     if(!text[0]||!buf[0]){
-	send_to_char("SYNTAX>  grep texttosearchfor command args
-example: grep fight who
-example: grep MAG who
-example: grep vryce l board
+	send_to_char("SYNTAX>  grep texttosearchfor command args\n\
+example: grep fight who\n\
+example: grep MAG who\n\
+example: grep vryce l board\n\
 notice it is NOT case sensitive\n\r",ch);
 	return;
     }
@@ -148,22 +148,22 @@ void do_editroom_sectortype(struct char_data *ch, char *argument, int cmd)
 	global_color=0; 
 	ch->p->queryfunc=do_editroom_sectortype; 
 send_to_char(
-"Please select a number from the following\n\rThe sector type affects your Movement loss
-[0]-INSIDE		walking indoors
-[1]-CITY		walking in a city
-[2]-FIELD		walking in a field
-[3]-FOREST		hiking through a forest
-[4]-HILLS		walking up and or down hills
-[5]-MOUNTAIN		climbing a mountain
-[6]-SWIMMABLE WATER	swimming in water
-[7]-WATER WITH BOAT	on water, need a boat or fly
-[8]-DESERT		trudging through a desert
-[9]-UNDERWATER		swimming under water, need underwater gear or spells
-[10]-AIR		flying in the air, need flying equipment
-[11]-SWAMP		wading through a marshing swamp/forest
-[12]-JUNGLE		walking through a misty, humid jungle
-[13]-ARCTIC		frigidly cold wasteland of snow and ice
-[14]-MANA		high mana regeneration room
+"Please select a number from the following\n\rThe sector type affects your Movement loss\n\
+[0]-INSIDE		walking indoors\n\
+[1]-CITY		walking in a city\n\
+[2]-FIELD		walking in a field\n\
+[3]-FOREST		hiking through a forest\n\
+[4]-HILLS		walking up and or down hills\n\
+[5]-MOUNTAIN		climbing a mountain\n\
+[6]-SWIMMABLE WATER	swimming in water\n\
+[7]-WATER WITH BOAT	on water, need a boat or fly\n\
+[8]-DESERT		trudging through a desert\n\
+[9]-UNDERWATER		swimming under water, need underwater gear or spells\n\
+[10]-AIR		flying in the air, need flying equipment\n\
+[11]-SWAMP		wading through a marshing swamp/forest\n\
+[12]-JUNGLE		walking through a misty, humid jungle\n\
+[13]-ARCTIC		frigidly cold wasteland of snow and ice\n\
+[14]-MANA		high mana regeneration room\n\
 ",ch);
 
       	strcpy(ch->p->queryprompt,
@@ -263,8 +263,8 @@ void do_editroom_restrictions(struct char_data *ch, char *argument, int cmd)
 	if(buf[0]=='Y'||buf[0]=='y'){
 	   ch->p->querycommand=1007;
  	strcpy(ch->p->queryprompt,
-	 "\n\renter level number example: 
- 30=only allow players level 30+
+	 "\n\renter level number example: \n\
+ 30=only allow players level 30+\n\
 -20=only allow players under level 20 (-35to35(cr to cancel))> "); 
 	return;	
         }
@@ -333,11 +333,11 @@ void do_editroom_restrictions(struct char_data *ch, char *argument, int cmd)
     }
 	if(cmd==1013){
 		if(buf[0]=='Y'||buf[0]=='y'){
- 			strcpy(ch->p->queryprompt,"
-1) NO Horse, Mules or Wagons
-2) NO Mules and Wagons
-3) No Wagons
-4) Allow all freight types
+ 			strcpy(ch->p->queryprompt,"\n\
+1) NO Horse, Mules or Wagons\n\
+2) NO Mules and Wagons\n\
+3) No Wagons\n\
+4) Allow all freight types\n\
 Enter in your selection(1,2,3 or 4)> "); 
 			ch->p->querycommand=1014;
 			return;
@@ -730,11 +730,11 @@ void do_editroom_exit(struct char_data *ch, char *argument, int cmd)
 	/* LEVEL 32's SKIP KEY & DOORNAME /TYPE */
 	if(GET_LEVEL(ch)==32) {
 	      strcpy(ch->p->queryprompt,
-      "
-                **ENTER CUSTOM entrance Message**
-This what the NEXT room will see when the player goes from here to there.
-You see %n climb up to you from below: Notice %n will be filled with name
-Enter ONE line entrance message or ENTER(cr) no change:
+      "\n\
+                **ENTER CUSTOM entrance Message**\n\
+This what the NEXT room will see when the player goes from here to there.\n\
+You see %n climb up to you from below: Notice %n will be filled with name\n\
+Enter ONE line entrance message or ENTER(cr) no change:\n\
  ");
       if(world[ch->in_room]->dir_option[ch->internal_use]->entrance){
 	sprintf(ch->p->queryprompt,"%s\n\rOLD ENTRANCE MESSAGE:\n\r%s\r\n>",
@@ -746,10 +746,10 @@ Enter ONE line entrance message or ENTER(cr) no change:
     }    
 
       strcpy(ch->p->queryprompt,
-      "\n\r
-Enter a list of space seperated words that will work with open/close 
-This is what the door is called, open door, open closet  etc..
-example: trapdoor door
+      "\n\r\n\
+Enter a list of space seperated words that will work with open/close \n\
+This is what the door is called, open door, open closet  etc..\n\
+example: trapdoor door\n\
 or just type ENTER(cr) for no change> ");
       ch->p->querycommand=1002;
       return; 
@@ -761,14 +761,14 @@ or just type ENTER(cr) for no change> ");
 			my_free(world[ch->in_room]->dir_option[ch->internal_use]->keyword);
 	   world[ch->in_room]->dir_option[ch->internal_use]->keyword=str_dup(keyword);
         }
-      send_to_char("\n\r
-           **SELECTION OF DOOR TYPE**
-     0 - exit is not a door, not openable closeable etc..
-     1 - is a door and CAN be Picked
-     2 - is a door and CANNOT be picked
-     3 - is a SECRET door
-     4 - is a HIDDEN door
-     5 - is an ILLUSION door
+      send_to_char("\n\r\n\
+           **SELECTION OF DOOR TYPE**\n\
+     0 - exit is not a door, not openable closeable etc..\n\
+     1 - is a door and CAN be Picked\n\
+     2 - is a door and CANNOT be picked\n\
+     3 - is a SECRET door\n\
+     4 - is a HIDDEN door\n\
+     5 - is an ILLUSION door\n\
      Whether door is lockable depends on next prompt for key#\n\r",ch);
       strcpy(ch->p->queryprompt,
      "Enter your selection(0,1,2,3,4,5) or ENTER(cr) for no change> ");
@@ -802,10 +802,10 @@ or just type ENTER(cr) for no change> ");
 	    }
         }
       strcpy(ch->p->queryprompt,
-      "
-                **ENTER KEY NUMBER**
-Enter the number of the KEY object which can unlock/lock the door.
-If the player carries/holds this object, he can lock/unlock the door.
+      "\n\
+                **ENTER KEY NUMBER**\n\
+Enter the number of the KEY object which can unlock/lock the door.\n\
+If the player carries/holds this object, he can lock/unlock the door.\n\
 Number of object or ENTER(cr) no change> ");
       ch->p->querycommand=1004;
       return; 
@@ -825,11 +825,11 @@ Number of object or ENTER(cr) no change> ");
 	    }
         }
       strcpy(ch->p->queryprompt,
-      "
-                **ENTER CUSTOM entrance Message**
-This what the NEXT room will see when the player goes from here to there.
-You see %n climb up to you from below: Notice %n will be filled with name
-Enter ONE line entrance message or ENTER(cr) no change:
+      "\n\
+                **ENTER CUSTOM entrance Message**\n\
+This what the NEXT room will see when the player goes from here to there.\n\
+You see %n climb up to you from below: Notice %n will be filled with name\n\
+Enter ONE line entrance message or ENTER(cr) no change:\n\
 > ");
       if(world[ch->in_room]->dir_option[ch->internal_use]->entrance){
 	send_to_char("\n\rOLD ENTRANCE MESSAGE:\n\r",ch);
@@ -850,11 +850,11 @@ Enter ONE line entrance message or ENTER(cr) no change:
         }
 
       strcpy(ch->p->queryprompt,
-      "
-                **ENTER CUSTOM exit Message**
-This is what the room HERE sees when the player exits via this exit.
-You see %n cross the chasm hand over hand: Notice %n will be filled with name
-Enter ONE line entrance message or ENTER(cr) no change:
+      "\n\
+                **ENTER CUSTOM exit Message**\n\
+This is what the room HERE sees when the player exits via this exit.\n\
+You see %n cross the chasm hand over hand: Notice %n will be filled with name\n\
+Enter ONE line entrance message or ENTER(cr) no change:\n\
 > ");
       if(world[ch->in_room]->dir_option[ch->internal_use]->exit){
 	send_to_char("\n\rOLD EXIT MESSAGE:\n\r",ch);
@@ -912,9 +912,9 @@ int number;
         global_color=0;
         ch->p->queryfunc=do_editroom_lookat;
         strcpy(ch->p->queryprompt,
-         "\n\r1 - Make a new Look At description
-2 - Delete a Look At description
-3 - EDIT a current Look At description
+         "\n\r1 - Make a new Look At description\n\
+2 - Delete a Look At description\n\
+3 - EDIT a current Look At description\n\
 Select 1,2,3 or cr(carriage return) for Cancel > ");
         ch->p->querycommand=1000;
         return;
@@ -926,11 +926,11 @@ Select 1,2,3 or cr(carriage return) for Cancel > ");
 	    new_descr->description = str_dup("");
             new_descr->next = world[ch->in_room]->ex_description;
             world[ch->in_room]->ex_description = new_descr;
-            sprintf(log_buf,"\n\rENTER the new KEYWORDS
-Enter all the words that can be used to look at this description.
-The words are seperated by spaces.
-example: window outside out
-look window - look outside - look out will all work.
+            sprintf(log_buf,"\n\rENTER the new KEYWORDS\n\
+Enter all the words that can be used to look at this description.\n\
+The words are seperated by spaces.\n\
+example: window outside out\n\
+look window - look outside - look out will all work.\n\
 OLD KEYWORD(s): %s\n\r",new_descr->keyword);
             send_to_char(log_buf,ch);
             strcpy(ch->p->queryprompt,
@@ -1000,11 +1000,11 @@ OLD KEYWORD(s): %s\n\r",new_descr->keyword);
 	    ch->p->querycommand=0;
 	    return;
 	}
-	sprintf(log_buf,"\n\rENTER the new KEYWORDS
-Enter all the words that can be used to look at this description.
-The words are seperated by spaces.
-example: window outside out 
-look window - look outside - look out will all work.
+	sprintf(log_buf,"\n\rENTER the new KEYWORDS\n\
+Enter all the words that can be used to look at this description.\n\
+The words are seperated by spaces.\n\
+example: window outside out \n\
+look window - look outside - look out will all work.\n\
 OLD KEYWORD(s): %s\n\r",new_descr->keyword);
 	send_to_char(log_buf,ch);
 	strcpy(ch->p->queryprompt,
@@ -1027,7 +1027,7 @@ OLD KEYWORD(s): %s\n\r",new_descr->keyword);
 	}else
 	    send_to_char("keyword not changed\n\r",ch);
 	strcpy(ch->p->queryprompt,
-"Edit what you SEE when looking at this extra description?
+"Edit what you SEE when looking at this extra description?\n\
 (y=yes, cr(carriage return[PRESS ENTER])=no)(y/cr)> ");
 	ch->p->querycommand=1003;
 	return;	
@@ -2799,15 +2799,15 @@ if((GET_GOLD(ch->master->formation[x][y])+share)<=((GET_LEVEL(ch->master->format
         
 	
 if(GET_GOLD(ch->master->formation[x][y])>=((GET_LEVEL(ch->master->formation[x][y])*GET_LEVEL(ch->master->formation[x][y]))*5555)){
-	    send_to_char("You simply can't hold any more
+	    send_to_char("You simply can't hold any more\n\
 gold.\n\r",ch->master->formation[x][y]);
-	    act("$N can't hold any more
+	    act("$N can't hold any more\n\
 gold.",FALSE,ch,0,ch->master->formation[x][y],TO_CHAR);
 	    GET_GOLD(ch)+=share;
          }else{
 	   
 canhold=((GET_LEVEL(ch->master->formation[x][y])*GET_LEVEL(ch->master->formation[x][y]))*5555)-GET_GOLD(ch->master->formation[x][y]);
-	    sprintf(buf,"%s takes %d coins, all $e can
+	    sprintf(buf,"%s takes %d coins, all $e can\n\
 carry.\n\r",GET_NAME(ch->master->formation[x][y]),canhold);
  	    send_to_char(buf,ch);
   	    act(buf,FALSE,ch,0,ch,TO_CHAR);	

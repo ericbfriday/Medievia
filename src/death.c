@@ -336,37 +336,37 @@ for ( d = descriptor_list ; d ; d = d_next )
 	else if (d->character->specials.timer > 0)
 		{
                 send_to_char(
-"The necromancer returns in a puff of smoke and pokes your body with the\r
-end of his staff as if testing it.  Pleased with the results, he opens\r
-a small blue bottle and proceeds with a chant that makes your hair stand\r
-on end.  The corpse twists and turns and rises off the ground. Finally\r
-with a woosh something is sucked from the body into the bottle. The corpse\r
-falls back down to the ground in a heap.  Without your spirit, you are\r
+"The necromancer returns in a puff of smoke and pokes your body with the\r\n\
+end of his staff as if testing it.  Pleased with the results, he opens\r\n\
+a small blue bottle and proceeds with a chant that makes your hair stand\r\n\
+on end.  The corpse twists and turns and rises off the ground. Finally\r\n\
+with a woosh something is sucked from the body into the bottle. The corpse\r\n\
+falls back down to the ground in a heap.  Without your spirit, you are\r\n\
 doomed to roam the world undead.\n\r",d->character);
                 act(
-"The necromancer returns and performs a ritual over the corpse.  It levitates\r
-and writhes violently for a few moments until you hear a whoosh and the clink\r
+"The necromancer returns and performs a ritual over the corpse.  It levitates\r\n\
+and writhes violently for a few moments until you hear a whoosh and the clink\r\n\
 of the old mage sealing $n's spirit into a small blue bottle."
 ,FALSE,d->character,0,NULL,TO_ROOM);
                 }
         else
                 {
                 send_to_char(
-"A figure in a black robe arrives from a puff of smoke nodding his head\r
-approvingly at the fresh corpse. Getting straight to work, he traces a\r
-circle around the body with his staff. Removing a handful of dried scarabs\r
-from a fold in his cloak, he places one over each eye and crumbles the rest,\r
-sprinkling them over the body.  Standing outside the circle, he touches the\r
-staff to your forehead uttering the words \'Drixnil itum Ptlm\'.  The corpse,\r
-the staff, and everything within the circle are engulfed in a strange green\r
-flame which he douses after a few moments with some water from a blue bottle.\r
-The water has a strange effect on the corpse.  Suddenly the necromancer is\r
-gone as quickly as he arrived, leaving some time for the unholy water to have\r
+"A figure in a black robe arrives from a puff of smoke nodding his head\r\n\
+approvingly at the fresh corpse. Getting straight to work, he traces a\r\n\
+circle around the body with his staff. Removing a handful of dried scarabs\r\n\
+from a fold in his cloak, he places one over each eye and crumbles the rest,\r\n\
+sprinkling them over the body.  Standing outside the circle, he touches the\r\n\
+staff to your forehead uttering the words \'Drixnil itum Ptlm\'.  The corpse,\r\n\
+the staff, and everything within the circle are engulfed in a strange green\r\n\
+flame which he douses after a few moments with some water from a blue bottle.\r\n\
+The water has a strange effect on the corpse.  Suddenly the necromancer is\r\n\
+gone as quickly as he arrived, leaving some time for the unholy water to have\r\n\
 its effect.\n\r",d->character);
                 act(
-"A figure in a black robe arrives from a puff of smoke. He prepares the\r
-corpse, and performs a short ritual, engulfing it in a circle of flame. He\r
-douses the flame with a vial of unholy water, then leaves as quickly as he\r
+"A figure in a black robe arrives from a puff of smoke. He prepares the\r\n\
+corpse, and performs a short ritual, engulfing it in a circle of flame. He\r\n\
+douses the flame with a vial of unholy water, then leaves as quickly as he\r\n\
 arrived." ,FALSE,d->character,0,NULL,TO_ROOM);
 		}
 	d->character->specials.timer++;
@@ -623,15 +623,15 @@ af.bitvector=AFF_INFRARED;
 af.next=NULL;
 affect_to_char(ch,&af);
 act(
-"$n's consciousness escapes the painful tomb of its dead body and hovers\r
-peacefully above you.  Empowered with extrordinary perception, $e is able\r
-to see everything that goes on here, a silent witness to anyone who might\r
+"$n's consciousness escapes the painful tomb of its dead body and hovers\r\n\
+peacefully above you.  Empowered with extrordinary perception, $e is able\r\n\
+to see everything that goes on here, a silent witness to anyone who might\r\n\
 try to desecrate the corpse." ,FALSE,ch,0,NULL,TO_ROOM);
 send_to_char(
-"You're dead now. You can't move or speak.  The world becomes black and your\r
-head turns inside out with pain. Unable to scream or move, your senses are\r
-overwhelmed with agony and terror. Finally, an escape!  You feel released,\r
-lighter than air, nothing but pure consiousness hovering over the hellish\r
+"You're dead now. You can't move or speak.  The world becomes black and your\r\n\
+head turns inside out with pain. Unable to scream or move, your senses are\r\n\
+overwhelmed with agony and terror. Finally, an escape!  You feel released,\r\n\
+lighter than air, nothing but pure consiousness hovering over the hellish\r\n\
 pain of your corpse.\n\n\r" ,ch);
 }
 
@@ -645,8 +645,8 @@ struct obj_data *urn=NULL, *spirit=NULL, *obj=NULL;
 int ch_in_room;
 
 act(
-"A chill fills the air and a pair of greyish hands reach up from below, slowly 
-pulling the corpse of $n down into the bowels of the earth until 
+"A chill fills the air and a pair of greyish hands reach up from below, slowly \n\
+pulling the corpse of $n down into the bowels of the earth until \n\
 all that's left is blood and the stench."
 ,FALSE,ch,0,NULL,TO_ROOM);
 
@@ -771,19 +771,19 @@ send_to_char("for your misdoings at a Holy Place.\r\n",ch);
 
 /*
 send_to_char(
-"
-A pair of greyish hands push their way up from below and grab your corpse,\r
-dragging you down through tons of earth.  When the hands finally release you\r
-something presses heavily against your face. You keep straining to push it\r
-away until finally you're free and you realize that you've dug yourself out\r
-of your own grave.  You are now one of the undead, doomed to roam the land\r
-restlessly and separated from your spirit which is kept sealed away in the\r
-Necromancer's Sanctum. One day you may kill the Necromancer and win posession\r
-of your spirit.  Until then, you will remain undead.
+"\n\
+A pair of greyish hands push their way up from below and grab your corpse,\r\n\
+dragging you down through tons of earth.  When the hands finally release you\r\n\
+something presses heavily against your face. You keep straining to push it\r\n\
+away until finally you're free and you realize that you've dug yourself out\r\n\
+of your own grave.  You are now one of the undead, doomed to roam the land\r\n\
+restlessly and separated from your spirit which is kept sealed away in the\r\n\
+Necromancer's Sanctum. One day you may kill the Necromancer and win posession\r\n\
+of your spirit.  Until then, you will remain undead.\n\
 \n\r",corpse);
 */
                 act(
-"$n's body slowly rises from the ground. Whatever it was before, it is no 
+"$n's body slowly rises from the ground. Whatever it was before, it is no \n\
 longer human! (temp).",FALSE,corpse,0,NULL,TO_ROOM); 
 }
 
@@ -822,7 +822,7 @@ if (d->character->specials.fighting)
 corpse = d->character;
 player = d->original;
 
-act("$n drags the lifeless body of the necromancer off in
+act("$n drags the lifeless body of the necromancer off in\n\
 the direction of his sanctum.",FALSE,corpse,0,NULL,TO_ROOM);
 
 /* return from corpse */
@@ -862,27 +862,27 @@ SAVE_CHAR_OBJ(player, -20);
 if (cmd)
 	{
 	send_to_char(
-"You drag the lifeless body of the Necromancer back to his sanctum and find\r
-the bottle containing your spirit.  You're barely strong enough to pull out\r
-the stopper.  His hand is already cold, but the magical aura still left in\r
-the twisted fingers is enough to free your spirit from its crystal prison.\r
-You feel like new!  Your flesh magically grows back, your posessions are\r
-returned and you are restored to the condition you were in before your\r
-death. Then, before you can comprehend what's happened, the corpse\r
-shrivels up and dissolves into a pile of dust.\r
+"You drag the lifeless body of the Necromancer back to his sanctum and find\r\n\
+the bottle containing your spirit.  You're barely strong enough to pull out\r\n\
+the stopper.  His hand is already cold, but the magical aura still left in\r\n\
+the twisted fingers is enough to free your spirit from its crystal prison.\r\n\
+You feel like new!  Your flesh magically grows back, your posessions are\r\n\
+returned and you are restored to the condition you were in before your\r\n\
+death. Then, before you can comprehend what's happened, the corpse\r\n\
+shrivels up and dissolves into a pile of dust.\r\n\
 \n\r",player);
 	act(
-"$n limps in dragging the lifeless body of a Necromancer. The magical aura\r
-still left in the dead mage's fingers frees the spirit from the bottle and\r
-it reunites with $n, magically bringing him back to life. Before you realize\r
+"$n limps in dragging the lifeless body of a Necromancer. The magical aura\r\n\
+still left in the dead mage's fingers frees the spirit from the bottle and\r\n\
+it reunites with $n, magically bringing him back to life. Before you realize\r\n\
 what's happened, the corpse of the necromancer dissolves into a pile of dust."
 ,FALSE,player,0,NULL,TO_ROOM);
 	}
 else
 	{
-	send_to_char("
-A divine force takes pity on your wretched existance and reunites you\r
-with your spirit, breathing life into your body.\r
+	send_to_char("\n\
+A divine force takes pity on your wretched existance and reunites you\r\n\
+with your spirit, breathing life into your body.\r\n\
 \n\r",player);
 	}
 }
@@ -1066,7 +1066,7 @@ if(GET_LEVEL(ch) < 5)
 	GET_POS(ch) = POSITION_RESTING;
 	ch->specials.affected_by    =  0;
     send_to_char(
-"The gods take pity on your poor newbie existance by restoring your life and\r
+"The gods take pity on your poor newbie existance by restoring your life and\r\n\
 placing you safely out of harm's way.",ch);
     act(
 "$n arrives in a puff of smoke, near death.",FALSE,ch,0,NULL,TO_ROOM);
@@ -1171,12 +1171,12 @@ else
         extract_char_neutral_zone( ch, FALSE );
         char_from_room(ch);
 		char_to_room(ch,to_room);
-        send_to_char("
-\rYou wake up with a splitting headache that runs clear down to your
-\rtoenails.  You thought you had died, but you realize you only feel like it.
+        send_to_char("\n\
+\rYou wake up with a splitting headache that runs clear down to your\n\
+\rtoenails.  You thought you had died, but you realize you only feel like it.\n\
 \r",ch);
-		act("
-You see a hand sticking out from under some trash.  You look closer and see 
+		act("\n\
+You see a hand sticking out from under some trash.  You look closer and see \n\
 that its attatched to $n whom you nearly mistake $m for dead.", 
 FALSE, ch, 0, NULL, TO_ROOM);
         }
@@ -1371,7 +1371,7 @@ equip_char(mob,obj, WEAR_BODY);
 char_to_room(mob,room);
 do_gossip(victmob, "Beware, the Necromancer!",0);
 act(
-"A sudden chill in the air announces the arrival of a Necromancer, come in
+"A sudden chill in the air announces the arrival of a Necromancer, come in\n\
 search of new victims.",FALSE,mob,0,NULL,TO_ROOM);
 }
 

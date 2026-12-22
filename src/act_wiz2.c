@@ -54,7 +54,7 @@ extern struct int_app_type int_app[26];
 extern struct wis_app_type wis_app[26];
 extern struct ban_t *ban_list;
 extern char wmfha[1300];
-extern char downtxt[1000];
+extern char downtxt[2048];
 extern int slot_rooms[];
 extern char use_hash_table;
 

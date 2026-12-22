@@ -457,7 +457,7 @@ void command_interpreter( struct char_data *ch, char *pcomm )
 	return;
     }
     if(!IS_NPC(ch)&&stuck_in_water_reaper(ch)){
-	send_to_char("You are STUCK in a water reaper!  
+	send_to_char("You are STUCK in a water reaper!  \n\
 Type: help water reaper   when your ride is done.\n\r",ch);
 	return;
     }

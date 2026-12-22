@@ -71,14 +71,14 @@ char buf[100];
 		sprintf(buf,"You have played %ld hours and have not donated.\n\r",(d->character->player.time.played + time(0) - d->character->player.time.logon) / 3600);	
 		send_to_char(buf,d->character);		 
 			global_color=32;
-		    send_to_char("
-Medievia is growing rapidly and has and will continue to be the best
-entertainment on the net.  Medievia IV, code wise and world/data wise is,
-we believe, the largest game in the world.  We need donations to help offset
-the price of our new machine we will be buying soon.  Please, if you play
-Medievia hours each day and find it a great source of entertainment just
-type HELP DONATIONS.  Medievia is free but we do need your support.
-Please think about supporting your game.  Thankyou.
+		    send_to_char("\n\
+Medievia is growing rapidly and has and will continue to be the best\n\
+entertainment on the net.  Medievia IV, code wise and world/data wise is,\n\
+we believe, the largest game in the world.  We need donations to help offset\n\
+the price of our new machine we will be buying soon.  Please, if you play\n\
+Medievia hours each day and find it a great source of entertainment just\n\
+type HELP DONATIONS.  Medievia is free but we do need your support.\n\
+Please think about supporting your game.  Thankyou.\n\
 		    ",d->character);
 		    global_color=0;
 		}

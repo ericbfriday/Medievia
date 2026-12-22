@@ -203,7 +203,7 @@ struct char_data *m=NULL,*v=NULL;
 
 
     }
-    sprintf(log_buf," Breakdown of firing hits and %%'s
+    sprintf(log_buf," Breakdown of firing hits and %%'s\n\
 \r~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\r");
 	send_to_char(log_buf,ch);
 	    if(!array[0][0])
@@ -413,13 +413,13 @@ struct char_data *player=NULL;
     ox=0;oy=0;x=0;y=0;
     half_chop(argument, name, pos);
     if (!name[0]||!pos[0]) {
-        sprintf(log_buf,"   SYNTAX: reform name position(row,column)
-\rPositions: fl fc fr
-\r           cl cc cr
-\r           bl bc br
-\rRows    f=front c=center b=back
-\rColumns l=left  c=center r=right
-\r
+        sprintf(log_buf,"   SYNTAX: reform name position(row,column)\n\
+\rPositions: fl fc fr\n\
+\r           cl cc cr\n\
+\r           bl bc br\n\
+\rRows    f=front c=center b=back\n\
+\rColumns l=left  c=center r=right\n\
+\r\n\
 \rExample: reform vryce bl    (put Vryce in back left position)\n\r");
 		send_to_char(log_buf,ch);
         return; 

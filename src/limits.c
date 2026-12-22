@@ -419,10 +419,10 @@ GET_NAME(victim));
    if(victim && !IS_SET(ch->p->iFlags, FLG_APPROVED) &&
 	(GET_LEVEL(ch) > 5) && (gain > 0)) {
 	global_color=36;
-	send_to_char("
-\rSince your name has not yet been approved by a god, the game will no longer 
-\rlet you gain experience until your name is approved approved by a level 
-\r34+ god. Please use the 'who' command to find out what gods are online so 
+	send_to_char("\n\
+\rSince your name has not yet been approved by a god, the game will no longer \n\
+\rlet you gain experience until your name is approved approved by a level \n\
+\r34+ god. Please use the 'who' command to find out what gods are online so \n\
 \ryou can get your name approved.\r\n",ch);   
 	return;
     }
