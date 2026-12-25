@@ -1,0 +1,11 @@
+# Copy to e.g. mcp/config.toml and point MEDIEVIA_MCP_CONFIG at it.
+# Environment variables (MEDIEVIA_ROOT, MEDIEVIA_SAVE_DIR, MEDIEVIA_STATE_DIR,
+# MEDIEVIA_GAME_HOST, MEDIEVIA_GAME_PORT, MEDIEVIA_ALLOWED_PORTS) override these.
+game_root = "/home/you/Projects/Medievia/build/local"
+save_dir = "/home/you/Projects/Medievia/build/local/save"
+state_dir = "/home/you/Projects/Medievia/build/local/mcp/state"   # backups + test-account credential files
+game_host = "127.0.0.1"        # must be a numeric loopback literal; hostnames are refused
+game_port = 4000               # src/main.c DFLT_PORT
+allowed_ports = [4000]         # bot sessions may only connect to these ports
+max_backups = 20
+max_batch = 50

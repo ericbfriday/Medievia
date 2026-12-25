@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "medievia-admin": {
+      "command": "/home/you/Projects/Medievia/tools/local_game.py",
+      "args": ["mcp"]
+    }
+  }
+}
