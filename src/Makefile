@@ -300,3 +300,19 @@ utility.o : utility.c ./structs.h ./room_afs.h ./mob.h ./obj.h ./utils.h
 weather.o : weather.c ./structs.h ./room_afs.h ./mob.h ./obj.h ./utils.h ./handler.h \
   ./interp.h ./db.h 
 	$(C1_FLAGS) $(MYPROFILE) weather.c
+
+# Current Linux build. The raw player files require the i386 data layout,
+# so this target compiles the sources directly as 32-bit objects.
+LOCAL_BUILD = ../build/game
+LOCAL_OBJECTS = $(addprefix $(LOCAL_BUILD)/,$(O_FILES))
+.PHONY: local
+local: $(LOCAL_BUILD)/medievia
+
+$(LOCAL_BUILD)/medievia: $(LOCAL_OBJECTS)
+	$(CC) -m32 -o $@ $^ -lm -lcrypt
+
+$(LOCAL_BUILD)/%.o: %.c Makefile
+	@mkdir -p $(@D)
+	$(CC) -m32 -std=gnu89 -g -fcommon -fwrapv -fno-strict-aliasing -iquote . -MMD -MP $(MYPROFILE) -c $< -o $@
+
+-include $(LOCAL_OBJECTS:.o=.d)

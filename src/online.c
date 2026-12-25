@@ -53,7 +53,7 @@ extern int number(int from, int to);
 extern void space_to_underline(char *text);
 extern void page_string(struct descriptor_data *d, char *str, int keep_internal); 
 extern int number_of_rooms;
-extern char wmfha[1300];
+extern char wmfha[MAX_STRING_LENGTH];
 extern struct room_actions *ractions[MAX_RACTION];
 			/* local function prototypes */
 int create_room(struct char_data *ch, int dir, int from_room);

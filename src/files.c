@@ -79,8 +79,8 @@ char story[MAX_STRING_LENGTH];        /* the game story                  */
 char help[MAX_STRING_LENGTH];         /* the main help page              */
 char info[MAX_STRING_LENGTH];         /* the info text                   */
 char wizlist[MAX_STRING_LENGTH];      /* the wizlist                     */
-char wmfha[1300];        	      /* Work Made For Hire Agreement    */
-char downtxt[2048];        	      /* down and offline text           */
+char wmfha[MAX_STRING_LENGTH];        	      /* Work Made For Hire Agreement    */
+char downtxt[MAX_STRING_LENGTH];        	      /* down and offline text           */
 char *trivia[MAX_TRIVIA]; /* trivia array */
 char trivia_file[MAX_INPUT_LENGTH];  /* file name for trivia file */
 

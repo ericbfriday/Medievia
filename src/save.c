@@ -34,6 +34,17 @@
 #include "spells.h"
 #include "interp.h"
 #include "holocode.h"
+#include <stddef.h>
+
+/* Raw on-disk records shared with the local MCP tools. Only the -m32
+ * "local" build keeps the original layout; the 64-bit Docker build cannot
+ * read the shipped player files and is for fresh worlds only. */
+#if defined(__i386__)
+_Static_assert(sizeof(struct char_file_u) == 2048 &&
+               offsetof(struct char_file_u, name) == 1593 &&
+               offsetof(struct char_file_u, pwd) == 1613,
+               "Player file layout requires i386 with 32-bit time_t");
+#endif
 
 extern char global_color;
 extern struct index_data *obj_index;
@@ -798,7 +809,7 @@ void store_to_char(struct char_file_u *st, struct char_data *ch)
 			iMakeHoloRoom(st->iHoloX,st->iHoloY);
 		ch->in_room=Holo[st->iHoloX][st->iHoloY];
 	}else{
-		if(world[st->load_room])
+		if(st->load_room >= 0 && world[st->load_room])
 	    		ch->in_room = st->load_room;
 	    	else 
     			ch->in_room=1;
