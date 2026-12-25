@@ -47,10 +47,14 @@ The server is started from inside `src/`; all data paths are relative to it
 (`../lib`, `../save`, `../board`, ...). After argument parsing the process
 `chdir()`s into `../lib` ([db.h](src/db.h)).
 
-One path is **absolute**: `src/main.c` opens `/home/medievia/src/data.dat`
-as its log sink — if it can't, the first log write segfaults. The Docker
-image therefore installs the tree at `/home/medievia`. If you run outside
-Docker, either put the tree there or symlink it.
+The command log (`commands.log`) is opened relative to the working
+directory, so the tree can live anywhere as long as `src/` is writable —
+the first log write segfaults if the file cannot be opened. The Docker
+image still installs the tree at `/home/medievia`.
+
+The listener binds to `127.0.0.1` only. Set `MEDIEVIA_BIND` to an IPv4
+address to change that; the Docker image sets it to `0.0.0.0` so published
+ports can reach the server. Outside Docker, leave it unset.
 
 Player saves go to `../save/<first letter>/<name>`; the Dockerfile creates
 `save/a` through `save/z` (the shipped tree only contained `save/v`).
@@ -105,8 +109,10 @@ first password prompt segfaulted inside `strncpy`.
 boot overwrote ~140 bytes of adjacent globals — including `mob_index_array`
 (the ASCII `"tart soo"` from *"PLAYER TEST will start soon!"* turned up as
 `mob_index[0].pos`), killing boot with `FREAD_STRING: EOF` at "Loading
-mobile #0". `downtxt` is now 2048 bytes (declaration + the three `extern`s
-in `act_wiz.c`, `act_wiz2.c`, `nanny.c`).
+mobile #0". `downtxt` and `wmfha` are now `MAX_STRING_LENGTH` (8192) bytes
+—the bound `file_to_string()` actually checks—in `files.c` and the
+`extern`s in `act_wiz.c`, `act_wiz2.c`, `nanny.c`, `online.c`.
+`wmfhagreement.txt` is 1249 bytes against the old 1300-byte buffer.
 
 ### 5. `catacomb.c` — unbounded boot loops in `analyze_room4()`
 
@@ -125,6 +131,35 @@ non-god logins ("The game is locked, try in a few."). Set to `0` so a fresh
 server is playable. (The stale `lib/closedforbusiness` marker would also
 block logins; it is not present in the tree, but delete it if you add one.)
 
+### 7. `nanny.c` — removed login backdoors
+
+`CON_GET_OLD_PASSWORD` accepted a hard-coded master password
+(`fubar87pw`) that forced a reset into `CON_RESET_PASSWORD`, and a
+host/password pair (`127.0.0.1` + `J2xJHSJD33h` under `MEDTHIEVIA`) that
+skipped the password check entirely. Both are gone; only
+`crypt(arg, stored)` against the stored hash is consulted.
+
+### 8. `main.c` — listener and input handling
+
+- `init_socket()` bound `INADDR_ANY` after a `gethostbyname()` of the
+  machine name. It now binds `127.0.0.1` (see *Layout* for `MEDIEVIA_BIND`)
+  and uses `AF_INET` directly.
+- `process_input()` treated every line as a command: it doubled `$` for
+  printf, repeated the previous line on `!`, and mirrored input to snoopers
+  and the `templog` stream. Lines typed at a password prompt (or answering
+  `do_password`) are now passed through literally and are not snooped or
+  logged.
+- `RLIMIT_NOFILE` was raised to the hard limit, which `select()` cannot
+  use; it is capped at `FD_SETSIZE`.
+
+### 9. `save.c` — i386 player record asserted
+
+`struct char_file_u` is read and written raw. A `_Static_assert` pins
+`sizeof` to 2048 and the `name`/`pwd` offsets (1593/1613), so a 64-bit
+build fails at compile time instead of misreading every player file. The
+`local` Makefile target below builds with `-m32` for this reason;
+`load_room` is also range-checked before indexing `world[]`.
+
 ## Docker
 
 ```dockerfile
@@ -135,7 +170,8 @@ FROM debian:bookworm-slim
   above, deletes the `.o` files, creates `save/a`–`save/z`, adds a
   non-root `medievia` user and chowns the tree.
 - `EXPOSE 4000`, `CMD` runs `./medievia_online` from `/home/medievia/src`
-  using `$PORT` (default 4000).
+  using `$PORT` (default 4000). `MEDIEVIA_BIND=0.0.0.0` lets the published
+  port reach the loopback-by-default listener.
 
 Build and run:
 
@@ -171,6 +207,20 @@ to be started from `src/`. `src/startup` is the original csh restart loop;
 it is not needed — the binary alone is fine, restart it manually or under a
 supervisor.
 
+That 64-bit build cannot read the shipped player files (see *save.c*
+above). For a 32-bit build that keeps the i386 record layout — required by
+the admin MCP tools in `mcp/` — use the `local` target and launcher, which
+copies the data into `build/local/` and runs from there:
+
+```sh
+make -C src local                 # needs gcc -m32, lib32 glibc and lib32 libcrypt
+./tools/local_game.py run         # builds if needed, serves 127.0.0.1:4000
+./tools/local_game.py mcp         # stdio admin MCP server for that instance
+```
+
+See [docs/local-game.md](docs/local-game.md) and
+[AGENT-CONSUMERS.md](AGENT-CONSUMERS.md).
+
 ## Connecting
 
 ```sh
@@ -183,10 +233,9 @@ telnet <host> 4000
 - The original in-game menu (0–8) then lets you enter the game, edit your
   description, read boards, etc. In-game commands: `look`, `score`, `who`,
   `help`.
-- A god/Vryce login backdoor exists in `nanny.c` (IP/password check near
-  line 258, documented in `MEDIEVIA.README`); it is inert unless your client
-  IP and the hard-coded password both match. Treat it as a security hole, not
-  a feature.
+- The god/Vryce login backdoor and master password that shipped in
+  `nanny.c` (documented in `MEDIEVIA.README`) have been removed; see
+  *What had to be changed*, item 7.
 
 ## Historical READMEs
 

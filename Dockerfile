@@ -4,9 +4,8 @@
 # Run:    docker run -d -p 4000:4000 --name medievia medievia
 # Play:   telnet <host> 4000
 #
-# The game tree must live at /home/medievia (a path is hard-coded in
-# src/main.c for its data.dat log) and the server is started from
-# src/ because all data paths are relative to it (../lib, ../save, ...).
+# The game tree must live at /home/medievia (the server is started from
+# src/ because all data paths are relative to it: ../lib, ../save, ...).
 
 FROM debian:bookworm-slim
 
@@ -31,6 +30,9 @@ USER medievia
 WORKDIR /home/medievia/src
 
 ENV PORT=4000
+# The listener binds to loopback by default; a published port needs the
+# container's bridge address instead.
+ENV MEDIEVIA_BIND=0.0.0.0
 EXPOSE 4000
 
 CMD ["sh", "-c", "exec ./medievia_online \"$PORT\""]

@@ -293,7 +293,7 @@ int main( int argc, char *argv[] )
 	high_mem=0;
 	hold1=fopen("../lib/hold1.dat","w");
 	hold2=fopen("../lib/hold2.dat","w");
-	log_fh=fopen("/home/medievia/src/data.dat","a");
+	log_fh=fopen("commands.log","a");
         get_host=0;
 	log_buf[0]='\0';
         fprintf(stderr, "\n\n**CONFIGURING DESCRIPTORS**\n");
@@ -301,7 +301,8 @@ int main( int argc, char *argv[] )
 	getrlimit(RLIMIT_NOFILE, &rlp);
 	fprintf(stderr, "files old soft    : %d\n", rlp.rlim_cur);
 	fprintf(stderr, "files old hard    : %d\n", rlp.rlim_max);
-	rlp.rlim_cur = rlp.rlim_max;
+	/* select() only supports descriptors below FD_SETSIZE. */
+	rlp.rlim_cur = rlp.rlim_max < FD_SETSIZE ? rlp.rlim_max : FD_SETSIZE;
 
 	fprintf(stderr, "Setting rlimit______Number files\n");
 	setrlimit(RLIMIT_NOFILE, &rlp);
@@ -1212,32 +1213,19 @@ void flush_queues(struct descriptor_data *d)
 int init_socket(int port)
 {
     int s;
-    char *opt;
- /*   char *opt=MED_NULL;  
-  *    if we try to initialize this var game thinks port 4000 is in use */
-    char hostname[MAX_HOSTNAME+1];
-    struct sockaddr_in sa;
-    struct hostent *hp=NULL;
+    int opt = 1;
+    const char *bind_addr = getenv("MEDIEVIA_BIND");
+    struct sockaddr_in sa = {0};
 
-    gethostname(hostname, MAX_HOSTNAME);
-    hp = gethostbyname(hostname);
-    if (hp == NULL)
+    sa.sin_family      = AF_INET;
+    sa.sin_port        = htons(port);
+    /* Loopback only unless MEDIEVIA_BIND names an IPv4 address (containers). */
+    sa.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    if (bind_addr && *bind_addr && inet_pton(AF_INET, bind_addr, &sa.sin_addr) != 1)
     {
-	perror("gethostbyname");
+	fprintf(stderr, "MEDIEVIA_BIND must be an IPv4 address, not '%s'\n", bind_addr);
 	exit(1);
     }
-
-    sa.sin_family      = hp->h_addrtype;
-    sa.sin_port        = htons(port);
-    sa.sin_addr.s_addr = 0;
-    sa.sin_zero[0]     = 0;
-    sa.sin_zero[1]     = 0;
-    sa.sin_zero[2]     = 0;
-    sa.sin_zero[3]     = 0;
-    sa.sin_zero[4]     = 0;
-    sa.sin_zero[5]     = 0;
-    sa.sin_zero[6]     = 0;
-    sa.sin_zero[7]     = 0;
 
     s = socket(AF_INET, SOCK_STREAM, 0);
     if (s < 0) 
@@ -1543,12 +1531,19 @@ int process_input(struct descriptor_data *t)
 {
     int sofar, thisround, begin, squelch, i, k, flag;
     char tmp[MAX_INPUT_LENGTH+2], buffer[MAX_INPUT_LENGTH + 250];
+    bool password;
 
 	if(!t)
 		SUICIDE;
     sofar = 0;
     flag = 0;
     begin = strlen(t->buf);
+    /* Passwords are literal input, never commands or command history. */
+    password = STATE(t) == CON_GET_OLD_PASSWORD ||
+        STATE(t) == CON_GET_NEW_PASSWORD || STATE(t) == CON_CONFIRM_NEW_PASSWORD ||
+        STATE(t) == CON_RESET_PASSWORD || STATE(t) == CON_CONFIRM_RESET_PASSWORD ||
+        (t->character && t->character->p && t->character->p->querycommand &&
+         t->character->p->queryfunc == do_password);
 
     /* Read in some stuff */
     do
@@ -1588,7 +1583,7 @@ int process_input(struct descriptor_data *t)
 	    if(*(t->buf + i) == '\b'||*(t->buf+i)==127)    /* backspace */
 		if (k)  /* more than one char ? */
 		{
-		    if (*(tmp + --k) == '$')
+		    if (*(tmp + --k) == '$' && !password)
 			k--;                
 		    i++;
 		}
@@ -1598,7 +1593,7 @@ int process_input(struct descriptor_data *t)
 		if (isascii(*(t->buf + i)) && isprint(*(t->buf + i)))
 		{
 		    /* trans char, double for '$' (printf)  */
-		    if ((*(tmp + k) = *(t->buf + i)) == '$')
+		    if ((*(tmp + k) = *(t->buf + i)) == '$' && !password)
 			*(tmp + ++k) = '$';
 		    k++;
 		    i++;
@@ -1608,20 +1603,22 @@ int process_input(struct descriptor_data *t)
 	else
 	{
 	    *(tmp + k) = 0;
-	    if(*tmp == '!')
-		strcpy(tmp,t->last_input);
-	    else
-		strcpy(t->last_input,tmp);
+	    if (!password) {
+		if (*tmp == '!')
+		    strcpy(tmp,t->last_input);
+		else
+		    strcpy(t->last_input,tmp);
+	    }
 
 	    write_to_q(tmp, &t->input);
 
-	    if(t->snoop.snoop_by)
+	    if(!password && t->snoop.snoop_by)
 		{
 		    write_to_q("% ",&t->snoop.snoop_by->desc->output);
 		    write_to_q(tmp,&t->snoop.snoop_by->desc->output);
 		    write_to_q("\n\r",&t->snoop.snoop_by->desc->output);
 		}
-		if(t->templog){
+		if(!password && t->templog){
 			vryce=get_char("Vryce");
 			if(vryce&&vryce->desc){
 			    sprintf(log_buf,"%s> ",GET_NAME(t->character));
